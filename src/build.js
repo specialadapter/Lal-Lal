@@ -100,6 +100,7 @@ const infoSchema = baseSchema.extend({
   type: z.literal('info'),
   category: z.enum(['natural-feature', 'heritage', 'infrastructure', 'cultural']),
   location: z.string().optional(),
+  slug: z.string().min(1).optional(),
 });
 
 const schemas = {
@@ -129,7 +130,8 @@ function readContentDir(type) {
       const fullPath = path.join(dir, file);
       const raw = fs.readFileSync(fullPath, 'utf-8');
       const { data, content } = matter(raw);
-      return { file, data, content, slug: slugify(data.name) };
+      const slug = data.slug ? slugify(data.slug) : slugify(data.name);
+      return { file, data, content, slug };
     });
 }
 

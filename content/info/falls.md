@@ -7,6 +7,7 @@ location: "Lal Lal Falls Reserve, Lal Lal VIC 3352"
 tags: ["waterfall", "walking-track", "picnic", "volcanic-geology", "seasonal"]
 last_verified: "2026-01-15"
 image: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&h=500&fit=crop"
+slug: "falls"
 ---
 ## Location & Access
 

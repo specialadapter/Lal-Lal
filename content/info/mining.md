@@ -7,6 +7,7 @@ location: "Lal Lal district, Moorabool Shire, Victoria"
 tags: ["gold-mining", "iron-ore", "blast-furnace", "industrial-heritage", "1850s", "1870s"]
 last_verified: "2026-01-15"
 image: "https://images.unsplash.com/photo-1590478147501-157754c4a079?w=800&h=500&fit=crop"
+slug: "mining"
 ---
 ## Gold Mining (1850s–1910s)
 
