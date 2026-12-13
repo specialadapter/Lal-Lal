@@ -9,6 +9,7 @@
   --color-brand-100: #F3EBFF;
 
   --color-accent-500: #F59E0B;  /* Amber for ratings/pricing */
+  --color-accent-100: #FEF3C7;  /* Light amber for hero gradient */
 
   /* Neutral — Cool grays */
   --color-neutral-900: #1A1A2E;
@@ -84,6 +85,7 @@
     --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.3);
 
     --color-focus: #C084FF;
+    --color-accent-100: #3B2A0B;  /* Dark amber for hero gradient */
   }
 }
 
@@ -295,14 +297,59 @@ p { margin: 0 0 var(--space-3); }
    ============================================================ */
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--header-height));
   display: flex;
   align-items: center;
+  justify-content: center;
   background: var(--color-white);
   border-bottom: 1px solid var(--color-neutral-100);
-  padding: calc(var(--header-height) + var(--space-6)) 0 var(--space-8);
+  padding: var(--space-8) var(--space-5);
+  overflow: hidden;
 }
-.hero .container { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+/* Animated gradient background — Microsoft AI inspired */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg,
+    var(--color-brand-100) 0%,
+    var(--color-brand-300) 20%,
+    var(--color-accent-100) 40%,
+    var(--color-brand-300) 60%,
+    var(--color-brand-100) 80%,
+    var(--color-brand-100) 100%
+  );
+  background-size: 200% 200%;
+  animation: hero-gradient-shift 20s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+@keyframes hero-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero::before {
+    background: linear-gradient(135deg,
+      var(--color-brand-900) 0%,
+      var(--color-brand-700) 20%,
+      var(--color-accent-100) 40%,
+      var(--color-brand-700) 60%,
+      var(--color-brand-900) 80%,
+      var(--color-brand-900) 100%
+    );
+    opacity: 0.35;
+  }
+}
+
+.hero .container { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
 .hero-content { max-width: 800px; width: 100%; }
 
 /* Title — Split across two lines for elegance */

@@ -101,6 +101,29 @@ const infoSchema = baseSchema.extend({
   category: z.enum(['natural-feature', 'heritage', 'infrastructure', 'cultural']),
   location: z.string().optional(),
   slug: z.string().min(1).optional(),
+  // Enhanced info page fields
+  summary: z.string().min(50).optional(),
+  images: z.array(z.object({
+    url: z.string().url(),
+    caption: z.string().min(1),
+    credit: z.string().optional(),
+    creditUrl: z.string().url().optional().or(z.literal('')),
+  })).optional(),
+  sections: z.array(z.object({
+    heading: z.string().min(1),
+    content: z.string().min(1),
+    sources: z.array(z.object({
+      title: z.string().min(1),
+      url: z.string().url(),
+      accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    })).optional(),
+  })).optional(),
+  references: z.array(z.object({
+    title: z.string().min(1),
+    url: z.string().url(),
+    accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    note: z.string().optional(),
+  })).optional(),
 });
 
 const schemas = {
