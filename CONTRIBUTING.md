@@ -1,6 +1,6 @@
 # Contributing to Lal Lal
 
-> For community members: **you don't need this file.** Just [open an issue](https://github.com/<your-username>/<repo-name>/issues/new/choose) using our templates — no Git or Markdown knowledge required.
+> For community members: **you don't need this file.** Just [open an issue](https://github.com/specialadapter/Lal-Lal/issues/new/choose) using our templates — no Git or Markdown knowledge required.
 
 This guide is for developers who want to contribute code, fix bugs, or improve the site itself.
 
@@ -10,7 +10,7 @@ This guide is for developers who want to contribute code, fix bugs, or improve t
 
 ```bash
 # Prereqs: Node.js 18+, npm
-git clone https://github.com/<your-username>/<repo-name>.git
+git clone https://github.com/specialadapter/Lal-Lal.git
 cd <repo-name>
 npm ci
 
@@ -179,4 +179,4 @@ Custom domain `lallal.com` configured in repository settings.
 
 ## Questions?
 
-Open a [discussion](https://github.com/<your-username>/<repo-name>/discussions) or [issue](https://github.com/<your-username>/<repo-name>/issues/new/choose).
+Open a [discussion](https://github.com/specialadapter/Lal-Lal/discussions) or [issue](https://github.com/specialadapter/Lal-Lal/issues/new/choose).
