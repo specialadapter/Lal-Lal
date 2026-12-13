@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Events Calendar — LalLal.com</title>
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/Lal-Lal/styles.css">
+  <link rel="manifest" href="/Lal-Lal/manifest.webmanifest">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="site-header">
     <div class="container">
-      <a href="/" class="logo" aria-label="LalLal.com home">
+      <a href="/Lal-Lal/" class="logo" aria-label="LalLal.com home">
         <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
         <span class="logo-text">LalLal<span class="logo-dot">.</span>com</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="/businesses.html">Businesses</a>
-        <a href="/groups.html">Groups</a>
-        <a href="/events.html">Events</a>
+        <a href="/Lal-Lal/businesses.html">Businesses</a>
+        <a href="/Lal-Lal/groups.html">Groups</a>
+        <a href="/Lal-Lal/events.html">Events</a>
       </nav>
     </div>
   </header>
@@ -28,7 +28,7 @@
     <header class="page-header">
       <div class="container">
         <h1>Events Calendar</h1>
-        <p class="page-description">1 {{type === 'businesses' ? 'businesses & services' : type === 'groups' ? 'community groups' : 'upcoming events'}} in and around Lalal, Victoria</p>
+        <p class="page-description">1 {{type === 'businesses' ? 'businesses &amp; services' : type === 'groups' ? 'community groups' : 'upcoming events'}} in and around Lalal, Victoria</p>
       </div>
     </header>
 
@@ -39,7 +39,7 @@
     <span class="card-category">market</span>
     <h2 class="card-title">Lalal Community Market</h2>
     <p class="card-description">Monthly market with local produce, crafts, plants, and food stalls. Live music, kids activities. Proceeds support the community hall.…</p>
-    <a href="/events/lalal-community-market.html" class="card-link">View details →</a>
+    <a href="/Lal-Lal/events/lalal-community-market.html" class="card-link">View details →</a>
   </div>
   <span class="card-type-badge">{{type === 'businesses' ? 'Business' : type === 'groups' ? 'Group' : type === 'events' ? 'Event' : 'Info'}}</span>
 </article>
@@ -49,13 +49,13 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Built with care for the Lalal community. <a href="https://github.com/<your-username>/<repo-name>">View source on GitHub</a> · <a href="/LICENSE">MIT licensed</a></p>
+      <p>Built with care for the Lalal community. <a href="https://github.com/<your-username>/<repo-name>">View source on GitHub</a> · <a href="/Lal-Lal/LICENSE">MIT licensed</a></p>
     </div>
   </footer>
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register('/Lal-Lal/sw.js').catch(() => {});
     }
   </script>
 </body>
