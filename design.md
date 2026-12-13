@@ -31,6 +31,7 @@
 | `--color-brand-100` | `#F3EBFF` | Badge backgrounds, highlighted rows | 1.5:1 ❌ (decorative only) |
 | `--color-accent-500` | `#F59E0B` | Amber — ratings, warnings, CTAs | 3.8:1 ⚠️ (large text only) |
 | `--color-accent-400` | `#FBBF24` | Hover states for amber | 2.7:1 ❌ |
+| `--color-accent-100` | `#FEF3C7` | Light amber — hero gradient accent | 1.3:1 ❌ (decorative only) |
 | `--color-neutral-900` | `#18181F` | Body text (not pure black) | 13.2:1 ✅ |
 | `--color-neutral-700` | `#3F3F4E` | Secondary text, placeholders | 6.8:1 ✅ |
 | `--color-neutral-500` | `#6B6B7B` | Muted labels, timestamps | 4.1:1 ⚠️ (large text only) |
@@ -61,6 +62,7 @@
     --color-neutral-50:  #18181F; /* Page background */
     --color-white:     #1F1F2A;   /* Card backgrounds */
     --color-focus:     #C084FF;   /* Focus ring — works on dark */
+    --color-accent-100: #3B2A0B;  /* Dark amber — hero gradient accent */
     --shadow-sm: 0 1px 2px rgba(0,0,0,0.2), 0 1px 3px rgba(0,0,0,0.3);
     --shadow-md: 0 4px 12px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
     --shadow-lg: 0 12px 32px rgba(0,0,0,0.4), 0 4px 8px rgba(0,0,0,0.2);
@@ -244,14 +246,60 @@ tr:last-child { border-bottom: none; }
 
 ```css
 .hero {
-  min-height: 100vh;
+  position: relative;
+  min-height: calc(100vh - var(--header-height));
   display: flex;
   align-items: center;
-  padding: calc(var(--header-height) + var(--space-6)) 0 var(--space-8);
+  justify-content: center;
   background: var(--color-white);
   border-bottom: 1px solid var(--color-neutral-100);
+  padding: var(--space-8) var(--space-5);
+  overflow: hidden;
 }
-.hero .container { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+/* Animated gradient background — Microsoft AI inspired */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg,
+    var(--color-brand-100) 0%,
+    var(--color-brand-300) 20%,
+    var(--color-accent-100) 40%,
+    var(--color-brand-300) 60%,
+    var(--color-brand-100) 80%,
+    var(--color-brand-100) 100%
+  );
+  background-size: 200% 200%;
+  animation: hero-gradient-shift 20s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+@keyframes hero-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero::before {
+    background: linear-gradient(135deg,
+      var(--color-brand-900) 0%,
+      var(--color-brand-700) 20%,
+      var(--color-accent-100) 40%,
+      var(--color-brand-700) 60%,
+      var(--color-brand-900) 80%,
+      var(--color-brand-900) 100%
+    );
+    opacity: 0.35;
+  }
+}
+
+.hero .container { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
 .hero-content { max-width: 800px; width: 100%; }
 
 /* Title — Split across two lines for elegance */
@@ -411,6 +459,7 @@ tr:last-child { border-bottom: none; }
 | 2026-01-XX | Initial design system | Establish baseline for v1 launch |
 | 2026-12-13 | MeetingHive-inspired redesign | Modernize visual language, improve trust signals, richer cards, better hierarchy |
 | 2026-12-13 | Hero redesign (Microsoft AI inspired) | Full-screen minimal hero with elegant split title, refined subtitle, single CTA |
+| 2026-12-13 | Hero height fix + animated gradient | Fixed 100vh calculation, added subtle animated brand gradient background |
 
 ---
 
