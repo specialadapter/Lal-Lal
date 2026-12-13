@@ -30,7 +30,7 @@ This project is a quiet digital extension of that: a place where anyone can find
 
 ## Getting involved
 
-**The easiest way to contribute: [open an issue](https://github.com/<your-username>/<repo-name>/issues/new/choose).**
+**The easiest way to contribute: [open an issue](https://github.com/specialadapter/Lal-Lal/issues/new/choose).**
 
 We use issue templates to capture everything needed — no Git or Markdown knowledge required.
 
@@ -78,6 +78,6 @@ MIT — free to use, adapt, and share. See [LICENSE](LICENSE).
 
 ## Contact
 
-**Dale** — [@yourhandle](https://github.com/yourhandle) / dale@lallal.com
+**Dale** — [@specialadapter](https://github.com/specialadapter) / dale@lallal.com
 
-*Built with care for the Lalal community. If you're local and want to chat about what's missing, [open an issue](https://github.com/<your-username>/<repo-name>/issues/new) or find me at the general store.*
+*Built with care for the Lalal community. If you're local and want to chat about what's missing, [open an issue](https://github.com/specialadapter/Lal-Lal/issues/new) or find me at the general store.*
