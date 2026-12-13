@@ -6,6 +6,7 @@ type: "info"
 location: "Lal Lal Reservoir, Lal Lal VIC 3352"
 tags: ["reservoir", "water-supply", "moorabool-river", "central-highlands-water", "recreation"]
 last_verified: "2026-01-15"
+image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=500&fit=crop"
 ---
 ## Purpose & Ownership
 

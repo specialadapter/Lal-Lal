@@ -13,4 +13,7 @@ booking_url: ""
 recurring: "monthly"
 tags: ["market", "local-produce", "crafts", "family-friendly", "live-music"]
 last_verified: "2026-01-12"
+image: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&h=500&fit=crop"
+rating: 4.7
+review_count: 31
 ---

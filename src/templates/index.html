@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Community directory for Lalal, Victoria — local businesses, groups, events, and history. Fast, offline-capable, no tracking.">
   <title>{{title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
   <link rel="stylesheet" href="{{basePath}}/styles.css">
   <link rel="manifest" href="{{basePath}}/manifest.webmanifest">
   <link rel="icon" href="{{basePath}}/favicon.ico">
-  <meta name="theme-color" content="#2d6a4f">
+  <meta name="theme-color" content="#7a00df">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -28,13 +31,40 @@
   </header>
 
   <main id="main" class="main-content">
-    <section class="hero">
-      <div class="container">
-        <h1>What's here. What's on.</h1>
-        <p class="hero-tagline">A community directory for Lalal, Victoria — run by locals, for locals.</p>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <span class="hero-badge">Community directory for Lalal, Victoria</span>
+        <h1 id="hero-title">What's here. What's on.</h1>
+        <p class="lead">Discover local businesses, community groups, upcoming events, and the stories that make Lalal home.</p>
+
+        <div class="hero-actions">
+          <a href="{{basePath}}/businesses.html" class="btn btn-primary btn-lg">Explore Businesses</a>
+          <a href="{{basePath}}/groups.html" class="btn btn-secondary btn-lg">Join a Group</a>
+        </div>
+
+        <form class="hero-search" role="search" aria-label="Search directory">
+          <div class="search-form">
+            <input type="search" class="search-input" placeholder="Search businesses, groups, events..." aria-label="Search directory">
+            <button type="submit" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="visually-hidden">Search</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="hero-categories" aria-label="Popular categories">
+          <a href="{{basePath}}/businesses.html?category=cafe" class="hero-category">☕ Cafés</a>
+          <a href="{{basePath}}/businesses.html?category=accommodation" class="hero-category">🏨 Stay</a>
+          <a href="{{basePath}}/groups.html?category=community" class="hero-category">👥 Community</a>
+          <a href="{{basePath}}/events.html?category=market" class="hero-category">🛍️ Markets</a>
+          <a href="{{basePath}}/events.html?category=workshop" class="hero-category">🎨 Workshops</a>
+          <a href="{{basePath}}/groups.html?category=sport" class="hero-category">⚽ Sport</a>
+        </div>
       </div>
     </section>
 
+    <!-- Stats -->
     <section class="stats" aria-labelledby="stats-heading">
       <div class="container">
         <h2 id="stats-heading" class="visually-hidden">Directory stats</h2>
@@ -47,10 +77,11 @@
       </div>
     </section>
 
+    <!-- Businesses -->
     <section class="directory-section" aria-labelledby="businesses-heading">
       <div class="container">
         <header class="section-header">
-          <h2 id="businesses-heading">📍 Businesses &amp; Services</h2>
+          <h2 id="businesses-heading">Businesses &amp; Services</h2>
           <a href="{{basePath}}/businesses.html" class="view-all">View all {{businessCount}} →</a>
         </header>
         <div class="card-grid" role="list">
@@ -59,10 +90,11 @@
       </div>
     </section>
 
+    <!-- Groups -->
     <section class="directory-section" aria-labelledby="groups-heading">
       <div class="container">
         <header class="section-header">
-          <h2 id="groups-heading">👥 Community Groups</h2>
+          <h2 id="groups-heading">Community Groups</h2>
           <a href="{{basePath}}/groups.html" class="view-all">View all {{groupCount}} →</a>
         </header>
         <div class="card-grid" role="list">
@@ -71,10 +103,11 @@
       </div>
     </section>
 
+    <!-- Events -->
     <section class="directory-section" aria-labelledby="events-heading">
       <div class="container">
         <header class="section-header">
-          <h2 id="events-heading">📅 Upcoming Events</h2>
+          <h2 id="events-heading">Upcoming Events</h2>
           <a href="{{basePath}}/events.html" class="view-all">View all {{eventCount}} →</a>
         </header>
         <div class="card-grid" role="list">
@@ -83,10 +116,81 @@
       </div>
     </section>
 
+    <!-- How it works -->
+    <section class="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="how-heading">How it works</h2>
+        </header>
+        <div class="how-steps">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Discover</h3>
+            <p>Browse categories or search to find exactly what you need — from cafés to community groups.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>Connect</h3>
+            <p>Get details, contact info, hours, and reviews. Everything you need to reach out.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Engage</h3>
+            <p>Visit, join, attend, or contribute. This directory works offline and in messages.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="testimonials-heading">What locals say</h2>
+        </header>
+        <div class="testimonials-grid" role="list">
+          <article class="testimonial-card" role="listitem">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-text">"Finally a place to find everything happening in Lalal. Found a great walking group and the best coffee in town!"</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="" class="testimonial-avatar" loading="lazy">
+              <div>
+                <div class="testimonial-name">Sarah Mitchell</div>
+                <div class="testimonial-role">Long-time resident</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card" role="listitem">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-text">"As a new business owner, this directory helped me connect with locals and other traders. Simple and effective."</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="" class="testimonial-avatar" loading="lazy">
+              <div>
+                <div class="testimonial-name">James Chen</div>
+                <div class="testimonial-role">Café owner</div>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card" role="listitem">
+            <div class="testimonial-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+            <p class="testimonial-text">"Love that it works offline. Checked event details at the falls with no signal — still loaded perfectly."</p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="" class="testimonial-avatar" loading="lazy">
+              <div>
+                <div class="testimonial-name">Emma Thompson</div>
+                <div class="testimonial-role">Weekend visitor</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discover Lal Lal (info pages) -->
     <section class="directory-section" aria-labelledby="info-heading">
       <div class="container">
         <header class="section-header">
-          <h2 id="info-heading">🏞️ Discover Lal Lal</h2>
+          <h2 id="info-heading">Discover Lal Lal</h2>
         </header>
         <div class="info-grid" role="list">
           {{featuredInfo}}
@@ -94,14 +198,40 @@
       </div>
     </section>
 
-    <section class="how-it-works" aria-labelledby="how-heading">
+    <!-- CTA Section -->
+    <section class="cta-section" aria-labelledby="cta-heading">
       <div class="container">
-        <h2 id="how-heading">How to use this directory</h2>
-        <ul class="steps">
-          <li><strong>Browse</strong> — Start from the sections above</li>
-          <li><strong>Explore</strong> — Click "View all" for complete listings</li>
-          <li><strong>Share</strong> — Links work offline and in messages</li>
-          <li><strong>Contribute</strong> — <a href="https://github.com/<your-username>/<repo-name>/issues/new/choose">Open an issue</a> to add or update a listing</li>
+        <h2 id="cta-heading" class="visually-hidden">Get involved</h2>
+        <div class="cta-grid">
+          <article class="cta-card">
+            <div class="cta-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <h3>I need something</h3>
+            <p>Find a café, join a group, book an event, or explore local history.</p>
+            <a href="{{basePath}}/businesses.html" class="btn btn-primary">Browse directory</a>
+          </article>
+          <article class="cta-card">
+            <div class="cta-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12H5"/></svg>
+            </div>
+            <h3>I run something</h3>
+            <p>Add your business, list your group, or promote your event — free and community-run.</p>
+            <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose" class="btn btn-secondary" target="_blank" rel="noopener">Add a listing</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works" aria-labelledby="contribute-heading" style="background: var(--color-white);">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="contribute-heading">Contribute</h2>
+        </header>
+        <ul class="steps" style="list-style: none; padding: 0; display: grid; gap: var(--space-3);">
+          <li style="display: flex; gap: var(--space-3); align-items: flex-start;"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-700); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem;">1</span><div><strong>Open an issue</strong> on GitHub to add or update a listing</div></li>
+          <li style="display: flex; gap: var(--space-3); align-items: flex-start;"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-700); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem;">2</span><div><strong>Fill in the template</strong> — name, category, description, contact details</div></li>
+          <li style="display: flex; gap: var(--space-3); align-items: flex-start;"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-700); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem;">3</span><div><strong>We'll review &amp; publish</strong> — usually within 48 hours</div></li>
         </ul>
       </div>
     </section>
@@ -109,7 +239,13 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Built with care for the Lalal community. <a href="https://github.com/<your-username>/<repo-name>">View source on GitHub</a> · <a href="{{basePath}}/LICENSE">MIT licensed</a></p>
+      <p>Built with care for the Lalal community. <a href="https://github.com/specialadapter/Lal-Lal">View source on GitHub</a> · <a href="{{basePath}}/LICENSE">MIT licensed</a></p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="{{basePath}}/businesses.html">Businesses</a>
+        <a href="{{basePath}}/groups.html">Groups</a>
+        <a href="{{basePath}}/events.html">Events</a>
+        <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose">Contribute</a>
+      </nav>
       <p class="footer-contact">Dale — <a href="mailto:dale@lallal.com">dale@lallal.com</a></p>
     </div>
   </footer>

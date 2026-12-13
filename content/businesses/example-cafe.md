@@ -17,4 +17,9 @@ hours:
 coordinates: [-37.5678, 143.8421]
 tags: ["coffee", "breakfast", "takeaway", "wheelchair-accessible", "dog-friendly"]
 last_verified: "2026-01-15"
+image: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&h=500&fit=crop"
+rating: 4.5
+review_count: 23
+price: "$15–25"
+price_period: "per person"
 ---

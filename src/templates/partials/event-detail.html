@@ -1,5 +1,8 @@
 <div class="detail-grid">
   <div class="detail-main">
+    {{#if image}}
+    <img src="{{image}}" alt="" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-5);">
+    {{/if}}
     <p class="detail-description">{{description}}</p>
 
     <dl class="detail-fields">
@@ -26,15 +29,8 @@
 
     <dl class="detail-fields">
       <dt>Booking required</dt>
-      <dd>{{bookingRequired}}</dd>
+      <dd>{{bookingRequired}}{{#if bookingUrl}} — <a href="{{bookingUrl}}" target="_blank" rel="noopener">Book here</a>{{/if}}</dd>
     </dl>
-
-    {{#if bookingUrl}}
-    <dl class="detail-fields">
-      <dt>Book here</dt>
-      <dd><a href="{{bookingUrl}}" target="_blank" rel="noopener">{{bookingUrl}}</a></dd>
-    </dl>
-    {{/if}}
 
     {{#if recurring}}
     <dl class="detail-fields">

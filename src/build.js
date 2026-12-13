@@ -50,6 +50,12 @@ const baseSchema = z.object({
   coordinates: z.tuple([z.number(), z.number()]).optional(),
   tags: z.array(z.string()).optional(),
   last_verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  // New visual fields
+  image: z.string().url().optional().or(z.literal('')),
+  rating: z.number().min(0).max(5).optional(),
+  review_count: z.number().int().min(0).optional(),
+  price: z.string().optional(),
+  price_period: z.string().optional(),
 });
 
 const businessSchema = baseSchema.extend({
@@ -198,6 +204,14 @@ function getBusinessOutputPath(slug) {
   return { dir: path.join(PUBLIC_DIR, slug), file: 'index.html', url: `${BASE_PATH}/${slug}/`, isVanity: true };
 }
 
+function starsFromRating(rating) {
+  if (rating === undefined || rating === null) return '';
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.5 ? 1 : 0;
+  const empty = 5 - full - half;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+}
+
 // ─── Main Build ─────────────────────────────────────────────────────────────
 
 async function build() {
@@ -237,38 +251,88 @@ async function build() {
 
   // ─── Generate pages ────────────────────────────────────────────────────
 
+  function getTypeBadge(type) {
+    switch (type) {
+      case 'businesses': return 'Business';
+      case 'groups': return 'Group';
+      case 'events': return 'Event';
+      case 'info': return 'Info';
+      default: return 'Listing';
+    }
+  }
+
   // Homepage (directory with featured sections)
-  const featuredBusinesses = businesses.slice(0, 6).map(item => renderTemplate('partials/card', {
-    name: item.validated.name,
-    category: item.validated.category,
-    description: item.validated.description.slice(0, 120) + '…',
-    url: getBusinessOutputPath(item.slug).url,
-    type: 'businesses',
-  })).join('');
+  const featuredBusinesses = businesses.slice(0, 6).map(item => {
+    const v = item.validated;
+    return renderTemplate('partials/card', {
+      name: v.name,
+      category: v.category,
+      description: v.description.slice(0, 120) + '…',
+      url: getBusinessOutputPath(item.slug).url,
+      type: 'businesses',
+      typeBadge: getTypeBadge('businesses'),
+      image: v.image || '',
+      noImage: v.image ? '' : 'true',
+      rating: v.rating ?? '',
+      reviewCount: v.review_count ?? '',
+      stars: starsFromRating(v.rating),
+      price: v.price || '',
+    });
+  }).join('');
 
-  const featuredGroups = groups.slice(0, 6).map(item => renderTemplate('partials/card', {
-    name: item.validated.name,
-    category: item.validated.category,
-    description: item.validated.description.slice(0, 120) + '…',
-    url: `${BASE_PATH}/groups/${item.slug}.html`,
-    type: 'groups',
-  })).join('');
+  const featuredGroups = groups.slice(0, 6).map(item => {
+    const v = item.validated;
+    return renderTemplate('partials/card', {
+      name: v.name,
+      category: v.category,
+      description: v.description.slice(0, 120) + '…',
+      url: `${BASE_PATH}/groups/${item.slug}.html`,
+      type: 'groups',
+      typeBadge: getTypeBadge('groups'),
+      image: v.image || '',
+      noImage: v.image ? '' : 'true',
+      rating: v.rating ?? '',
+      reviewCount: v.review_count ?? '',
+      stars: starsFromRating(v.rating),
+      price: v.price || '',
+    });
+  }).join('');
 
-  const featuredEvents = events.slice(0, 6).map(item => renderTemplate('partials/card', {
-    name: item.validated.name,
-    category: item.validated.category,
-    description: item.validated.description.slice(0, 120) + '…',
-    url: `${BASE_PATH}/events/${item.slug}.html`,
-    type: 'events',
-  })).join('');
+  const featuredEvents = events.slice(0, 6).map(item => {
+    const v = item.validated;
+    return renderTemplate('partials/card', {
+      name: v.name,
+      category: v.category,
+      description: v.description.slice(0, 120) + '…',
+      url: `${BASE_PATH}/events/${item.slug}.html`,
+      type: 'events',
+      typeBadge: getTypeBadge('events'),
+      image: v.image || '',
+      noImage: v.image ? '' : 'true',
+      rating: v.rating ?? '',
+      reviewCount: v.review_count ?? '',
+      stars: starsFromRating(v.rating),
+      price: v.cost || '',
+    });
+  }).join('');
 
-  const featuredInfo = infoPages.map(item => renderTemplate('partials/card', {
-    name: item.validated.name,
-    category: item.validated.category,
-    description: item.validated.description.slice(0, 120) + '…',
-    url: `${BASE_PATH}/${item.slug}/`,
-    type: 'info',
-  })).join('');
+  const featuredInfo = infoPages.map(item => {
+    const v = item.validated;
+    return renderTemplate('partials/card', {
+      name: v.name,
+      category: v.category,
+      description: v.description.slice(0, 120) + '…',
+      url: `${BASE_PATH}/${item.slug}/`,
+      type: 'info',
+      typeBadge: getTypeBadge('info'),
+      image: v.image || '',
+      noImage: v.image ? '' : 'true',
+      rating: '',
+      reviewCount: '',
+      stars: '',
+      price: '',
+    });
+  }).join('');
 
   writeFile(path.join(PUBLIC_DIR, 'index.html'), renderTemplate('index', {
     title: 'Lal Lal — Community Directory for Lal Lal, Victoria',
@@ -290,6 +354,7 @@ async function build() {
     ['events', events, 'Events Calendar', 'event', events.length],
   ]) {
     const cards = items.map(item => {
+      const v = item.validated;
       let url;
       if (type === 'businesses') {
         url = getBusinessOutputPath(item.slug).url;
@@ -297,11 +362,18 @@ async function build() {
         url = `${BASE_PATH}/${type}/${item.slug}.html`;
       }
       return renderTemplate('partials/card', {
-        name: item.validated.name,
-        category: item.validated.category,
-        description: item.validated.description.slice(0, 160) + '…',
+        name: v.name,
+        category: v.category,
+        description: v.description.slice(0, 160) + '…',
         url,
         type,
+        typeBadge: getTypeBadge(type),
+        image: v.image || '',
+        noImage: v.image ? '' : 'true',
+        rating: v.rating ?? '',
+        reviewCount: v.review_count ?? '',
+        stars: starsFromRating(v.rating),
+        price: type === 'events' ? (v.cost || '') : (v.price || ''),
       });
     }).join('');
 
@@ -331,6 +403,17 @@ async function build() {
       ).join('') : '<tr><td colspan="2">No hours listed</td></tr>',
       tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
       lastVerified: v.last_verified ? `Last verified: ${v.last_verified}` : '',
+      image: v.image || '',
+      rating: v.rating ?? '',
+      reviewCount: v.review_count ?? '',
+      stars: starsFromRating(v.rating),
+      price: v.price || '',
+      pricePeriod: v.price_period || '',
+      contact: [
+        v.phone ? `<a href="tel:${v.phone}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${v.phone}</a>` : '',
+        v.email ? `<a href="mailto:${v.email}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>${v.email}</a>` : '',
+        v.website ? `<a href="${v.website}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>${v.website.replace(/^https?:\/\//, '')}</a>` : '',
+      ].filter(Boolean).join(''),
     });
 
     const { dir, file, url, isVanity } = getBusinessOutputPath(item.slug);
@@ -362,6 +445,7 @@ async function build() {
       website: v.website || '',
       tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
       lastVerified: v.last_verified ? `Last verified: ${v.last_verified}` : '',
+      image: v.image || '',
     });
 
     const groupUrl = `${BASE_PATH}/groups/${item.slug}.html`;
@@ -397,6 +481,7 @@ async function build() {
       recurring: v.recurring || '',
       tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
       lastVerified: v.last_verified ? `Last verified: ${v.last_verified}` : '',
+      image: v.image || '',
     });
 
     const eventUrl = `${BASE_PATH}/events/${item.slug}.html`;
@@ -423,6 +508,7 @@ async function build() {
       location: v.location || '',
       tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
       lastVerified: v.last_verified ? `Last verified: ${v.last_verified}` : '',
+      image: v.image || '',
     });
 
     const infoUrl = `${BASE_PATH}/${item.slug}/`;
@@ -475,8 +561,8 @@ Sitemap: https://lallal.com${BASE_PATH}/sitemap.xml
     description: 'Businesses, groups, events, and local history in Lal Lal, Victoria',
     start_url: BASE_PATH + '/',
     display: 'standalone',
-    background_color: '#fafafa',
-    theme_color: '#2d6a4f',
+    background_color: '#f4f3f8',
+    theme_color: '#7a00df',
     icons: [
       { src: BASE_PATH + '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: BASE_PATH + '/icon-512.png', sizes: '512x512', type: 'image/png' },

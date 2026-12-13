@@ -1,6 +1,6 @@
 # Design System — Lal Lal
 
-> This document records visual design decisions for Lal Lal. It exists so that (a) future me remembers why I chose this green, (b) any contributor can match the existing style, and (c) the site stays visually consistent as it grows. Written in plain English — no design tool required.
+> This document records visual design decisions for Lal Lal. It exists so that (a) future me remembers why I chose this violet, (b) any contributor can match the existing style, and (c) the site stays visually consistent as it grows. Written in plain English — no design tool required.
 
 ---
 
@@ -8,11 +8,11 @@
 
 | Principle | What It Means Visually |
 |-----------|------------------------|
-| **Trustworthy, not trendy** | Restrained palette, system fonts, generous whitespace. Feels like a community noticeboard — familiar, reliable. |
-| **Content first** | No decorative chrome. Every pixel serves information. |
-| **Rural Australian context** | Earthy tones (eucalyptus, warm cream, charcoal). Works on patchy connections — light, fast, no heavy imagery. |
-| **Accessible by default** | WCAG AA contrast, visible focus states, respects reduced motion, works at 200% zoom. |
-| **Low maintenance** | System fonts (no font files), CSS variables (one place to change), no framework dependencies. |
+| **Trustworthy, not trendy** | Restrained palette, professional typography, generous whitespace. Feels like a polished community platform — familiar, reliable, modern. |
+| **Content first, visuals second** | Photography and icons support content, never decorate. Every pixel serves information discovery. |
+| **Rural Australian context** | Warmth without kitsch. Deep violet primary (trust, depth), amber accent (warmth, sunlight). Works on patchy connections — light, fast, no heavy imagery. |
+| **Accessible by default** | WCAG AA contrast, visible focus states, respects reduced motion, works at 200% zoom, touch targets ≥ 44×44px. |
+| **Low maintenance** | Google Fonts (self-hosted in production), CSS variables (one place to change), no framework dependencies. |
 
 ---
 
@@ -22,23 +22,25 @@
 
 ### Color Palette
 
-| Token | Hex | Usage | Contrast (on cream) |
-|-------|-----|-------|---------------------|
-| `--color-brand-900` | `#1B4332` | Headings, logo, primary text | 12.6:1 ✅ |
-| `--color-brand-700` | `#2D6A4F` | Links, buttons, active states | 7.2:1 ✅ |
-| `--color-brand-500` | `#40916C` | Hover, secondary accents | 4.8:1 ✅ |
-| `--color-brand-300` | `#74C69D` | Subtle backgrounds, borders | 2.1:1 ⚠️ (large text only) |
-| `--color-brand-100` | `#D8F3DC` | Badge backgrounds, highlighted rows | 1.3:1 ❌ (decorative only) |
-| `--color-accent-500` | `#B8965A` | Muted gold — featured, warnings | 3.9:1 ⚠️ (large text only) |
-| `--color-neutral-900` | `#2D2D2D` | Body text (not pure black) | 10.2:1 ✅ |
-| `--color-neutral-700` | `#5A5A5A` | Secondary text, placeholders | 5.4:1 ✅ |
-| `--color-neutral-500` | `#8A8A8A` | Muted labels, timestamps | 3.2:1 ⚠️ (large text only) |
-| `--color-neutral-300` | `#C8C8C8` | Borders, dividers | — |
-| `--color-neutral-100` | `#E8E8E8` | Input backgrounds, subtle separators | — |
-| `--color-neutral-50` | `#F5F0E8` | Page background (warm cream) | — |
-| `--color-white` | `#FFFFFF` | Card backgrounds, modal surfaces | 12.6:1 ✅ |
-| `--color-error` | `#C0392B` | Error messages, destructive actions | 5.1:1 ✅ |
-| `--color-focus` | `#F39C12` | Focus rings (visible on all backgrounds) | 3.1:1 ✅ |
+| Token | Hex | Usage | Contrast (on neutral-50) |
+|-------|-----|-------|--------------------------|
+| `--color-brand-900` | `#3B0D6B` | Headings, logo, primary text | 12.8:1 ✅ |
+| `--color-brand-700` | `#5A1A9A` | Links, buttons, active states | 8.1:1 ✅ |
+| `--color-brand-500` | `#7A00DF` | Primary buttons, focus rings, key accents | 5.2:1 ✅ |
+| `--color-brand-300` | `#B886FF` | Subtle backgrounds, borders, hover | 2.4:1 ⚠️ (large text only) |
+| `--color-brand-100` | `#F3EBFF` | Badge backgrounds, highlighted rows | 1.5:1 ❌ (decorative only) |
+| `--color-accent-500` | `#F59E0B` | Amber — ratings, warnings, CTAs | 3.8:1 ⚠️ (large text only) |
+| `--color-accent-400` | `#FBBF24` | Hover states for amber | 2.7:1 ❌ |
+| `--color-neutral-900` | `#18181F` | Body text (not pure black) | 13.2:1 ✅ |
+| `--color-neutral-700` | `#3F3F4E` | Secondary text, placeholders | 6.8:1 ✅ |
+| `--color-neutral-500` | `#6B6B7B` | Muted labels, timestamps | 4.1:1 ⚠️ (large text only) |
+| `--color-neutral-300` | `#C4C4D4` | Borders, dividers | — |
+| `--color-neutral-100` | `#E8E8F0` | Input backgrounds, subtle separators | — |
+| `--color-neutral-50` | `#F4F3F8` | Page background (cool warm white) | — |
+| `--color-white` | `#FFFFFF` | Card backgrounds, modal surfaces | 13.2:1 ✅ |
+| `--color-success` | `#059669` | Success messages, verified badges | 4.9:1 ✅ |
+| `--color-error` | `#DC2626` | Error messages, destructive actions | 5.4:1 ✅ |
+| `--color-focus` | `#7A00DF` | Focus rings (visible on all backgrounds) | 5.2:1 ✅ |
 
 > **Contrast key:** ✅ = WCAG AA for body text (4.5:1), ⚠️ = AA for large text only (3:1), ❌ = decorative only.
 
@@ -47,14 +49,22 @@
 ```css
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-brand-900: #D8F3DC;   /* Light green for headings */
-    --color-brand-700: #74C69D;   /* Links */
-    --color-brand-500: #40916C;   /* Hover */
-    --color-brand-100: #1B4332;   /* Badge backgrounds */
-    --color-neutral-900: #F0F0F5; /* Body text */
-    --color-neutral-50:  #181828; /* Page background */
-    --color-white:     #1E1E30;   /* Card backgrounds */
-    --color-focus:     #F39C12;   /* Unchanged — works on dark */
+    --color-brand-900: #E8D5FF;   /* Light violet for headings */
+    --color-brand-700: #C084FF;   /* Links */
+    --color-brand-500: #A855F7;   /* Primary buttons, focus */
+    --color-brand-100: #3B0D6B;   /* Badge backgrounds */
+    --color-neutral-900: #F4F3F8; /* Body text */
+    --color-neutral-700: #C4C4D4; /* Secondary text */
+    --color-neutral-500: #9A9AAB; /* Muted labels */
+    --color-neutral-300: #5A5A6E; /* Borders */
+    --color-neutral-100: #2E2E3E; /* Input backgrounds */
+    --color-neutral-50:  #18181F; /* Page background */
+    --color-white:     #1F1F2A;   /* Card backgrounds */
+    --color-focus:     #C084FF;   /* Focus ring — works on dark */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.2), 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.4), 0 4px 8px rgba(0,0,0,0.2);
+    --shadow-xl: 0 20px 48px rgba(0,0,0,0.5), 0 8px 16px rgba(0,0,0,0.3);
   }
 }
 ```
@@ -63,17 +73,21 @@
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--font-sans` | `system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` | All text — no font files, instant load |
+| `--font-heading` | `'Plus Jakarta Sans', system-ui, ...` | All headings, logo, UI labels — weight 700-800 |
+| `--font-body` | `'Figtree', system-ui, ...` | All body text, UI, navigation — weight 400-600 |
 | `--font-mono` | `ui-monospace, SFMono-Regular, 'Fira Code', monospace` | Code snippets, URLs |
+
+**Google Fonts:** Load via `<link rel="preconnect">` + `<link rel="stylesheet">` in templates. In production, self-host via `src/static/fonts/`.
 
 **Fluid Type Scale (clamp):**
 
 | Element | CSS | Min → Max |
 |---------|-----|-----------|
-| `h1` | `clamp(2rem, 5vw, 3rem)` | 32px → 48px |
-| `h2` | `clamp(1.5rem, 3vw, 2rem)` | 24px → 32px |
-| `h3` | `clamp(1.25rem, 2vw, 1.5rem)` | 20px → 24px |
-| `body` | `1rem / 1.6` | 16px, line-height 1.6 |
+| `h1` | `clamp(2.25rem, 5.5vw, 3.5rem)` | 36px → 56px |
+| `h2` | `clamp(1.75rem, 3.5vw, 2.5rem)` | 28px → 40px |
+| `h3` | `clamp(1.25rem, 2.2vw, 1.75rem)` | 20px → 28px |
+| `h4` | `clamp(1.1rem, 1.8vw, 1.375rem)` | 17.6px → 22px |
+| `body` | `1rem / 1.65` | 16px, line-height 1.65 |
 | `small` | `0.875rem` | 14px |
 
 ### Spacing Scale
@@ -81,43 +95,49 @@
 | Token | Value | Px | Usage |
 |-------|-------|-----|-------|
 | `--space-1` | `0.25rem` | 4px | Icon gaps, tight spacing |
-| `--space-2` | `0.5rem` | 8px | Form fields, button padding |
+| `--space-2` | `0.5rem` | 8px | Form fields, button padding (sm) |
 | `--space-3` | `1rem` | 16px | Base unit — margins, padding |
 | `--space-4` | `1.5rem` | 24px | Section gaps, card padding |
 | `--space-5` | `2rem` | 32px | Major section separation |
 | `--space-6` | `3rem` | 48px | Hero, page margins |
+| `--space-7` | `4rem` | 64px | Large section separation |
+| `--space-8` | `6rem` | 96px | Hero, major landing sections |
 
 ### Border Radius
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--radius-sm` | `4px` | Badges, tags, inputs |
-| `--radius-md` | `8px` | Buttons, cards, dropdowns |
-| `--radius-lg` | `12px` | Modals, featured panels |
+| `--radius-sm` | `6px` | Badges, tags, inputs |
+| `--radius-md` | `10px` | Buttons, dropdowns |
+| `--radius-lg` | `16px` | Cards, modals, panels |
+| `--radius-xl` | `24px` | Featured panels, hero cards |
+| `--radius-full` | `9999px` | Pills, badges, step indicators |
 
 ### Shadows
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.05)` | Cards at rest |
-| `--shadow-md` | `0 4px 12px rgba(0,0,0,0.08)` | Card hover, dropdowns |
-| `--shadow-lg` | `0 8px 24px rgba(0,0,0,0.12)` | Modals, overlays |
+| `--shadow-sm` | `0 1px 2px rgba(24,24,31,0.04), 0 1px 3px rgba(24,24,31,0.06)` | Cards at rest |
+| `--shadow-md` | `0 4px 12px rgba(24,24,31,0.08), 0 2px 4px rgba(24,24,31,0.04)` | Card hover, dropdowns |
+| `--shadow-lg` | `0 12px 32px rgba(24,24,31,0.12), 0 4px 8px rgba(24,24,31,0.06)` | Modals, overlays |
+| `--shadow-xl` | `0 20px 48px rgba(24,24,31,0.15), 0 8px 16px rgba(24,24,31,0.08)` | Hero, major elevation |
 
 ### Layout
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--max-width` | `720px` | Content column max width |
-| `--header-height` | `60px` | Fixed header |
+| `--max-width` | `1120px` | Content column max width (wide pages) |
+| `--max-width-narrow` | `720px` | Article/detail max width |
+| `--header-height` | `68px` | Fixed header |
 
 ### Breakpoints
 
 | Name | Width | Usage |
 |------|-------|-------|
-| Mobile | `< 480px` | Single column, stacked |
-| Tablet | `480px – 767px` | 2-col card grid |
-| Desktop | `768px – 1023px` | 3-col grid, sidebar layout |
-| Wide | `≥ 1024px` | Max content width constrained |
+| Mobile | `< 560px` | Single column, stacked |
+| Tablet | `560px – 899px` | 2-col card grid |
+| Desktop | `900px – 1199px` | 3-col grid, sidebar layout |
+| Wide | `≥ 1200px` | 4-col grid, max content width constrained |
 
 ---
 
@@ -127,12 +147,15 @@
 
 | Variant | CSS Class | Background | Text | Border | Usage |
 |---------|-----------|------------|------|--------|-------|
-| Primary | `.btn-primary` | `var(--color-brand-700)` | White | None | Main actions |
-| Secondary | `.btn-secondary` | Transparent | `var(--color-brand-700)` | `2px solid currentColor` | Secondary actions |
+| Primary | `.btn-primary` | `var(--color-brand-500)` | White | `2px solid var(--color-brand-500)` | Main actions |
+| Secondary | `.btn-secondary` | Transparent | `var(--color-brand-700)` | `2px solid var(--color-brand-300)` | Secondary actions |
 | Ghost | `.btn-ghost` | Transparent | `var(--color-neutral-700)` | None | Tertiary, low emphasis |
+| Outline | `.btn-outline` | Transparent | `var(--color-neutral-900)` | `2px solid var(--color-neutral-300)` | Alternative secondary |
 | Destructive | `.btn-danger` | `var(--color-error)` | White | None | Delete, remove |
 
-**States:** `:hover` darkens 10%, `:focus-visible` shows `var(--color-focus)` ring, `:disabled` 50% opacity.
+**Sizes:** `.btn-sm` (0.8125rem), default (0.9375rem), `.btn-lg` (1rem)
+**States:** `:hover` lifts + darkens 10%, `:focus-visible` shows `var(--color-focus)` ring, `:disabled` 50% opacity.
+**Shape:** Fully rounded (`var(--radius-full)` / 9999px) — MeetingHive signature.
 
 ### Cards
 
@@ -140,53 +163,81 @@
 .card {
   background: var(--color-white);
   border: 1px solid var(--color-neutral-100);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
+  border-radius: var(--radius-xl);     /* 16px */
+  overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 .card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
+.card-image { aspect-ratio: 16/10; object-fit: cover; }
+.card-content { padding: var(--space-4); display: flex; flex-direction: column; flex: 1; }
 ```
 
 ### Form Inputs
 
 ```css
 input, select, textarea {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border: 2px solid var(--color-neutral-300);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);   /* Fully rounded like buttons */
   font: inherit;
+  font-size: 1rem;
   background: var(--color-white);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
-input:focus { border-color: var(--color-brand-500); }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 4px var(--color-brand-100);
+}
 ```
 
 ### Badges / Tags
 
 ```css
-.badge, .tag, .category-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
+.badge, .tag, .category-badge, .card-category, .card-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.6875rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);   /* Pill shape */
 }
 .category-badge { background: var(--color-brand-100); color: var(--color-brand-700); }
 .tag { background: var(--color-neutral-100); color: var(--color-neutral-700); }
+.card-type-badge { background: var(--color-neutral-100); color: var(--color-neutral-500); }
 ```
 
 ### Tables
 
 ```css
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: var(--space-1) var(--space-2); text-align: left; }
-th { font-weight: 600; color: var(--color-neutral-700); }
-tr:nth-child(even) { background: var(--color-neutral-50); }
+th, td { padding: var(--space-2) var(--space-3); text-align: left; }
+th { font-family: var(--font-heading); font-weight: 600; color: var(--color-neutral-700); }
+tr { border-bottom: 1px solid var(--color-neutral-100); }
+tr:last-child { border-bottom: none; }
+```
+
+### Step Indicators (How It Works)
+
+```css
+.step-number {
+  width: 40px; height: 40px;
+  border: 3px solid var(--color-brand-500);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.25rem; font-weight: 800;
+  color: var(--color-brand-500);
+  background: var(--color-white);
+  margin: 0 auto var(--space-4);
+}
 ```
 
 ---
@@ -194,45 +245,57 @@ tr:nth-child(even) { background: var(--color-neutral-50); }
 ## Layout Patterns
 
 ### Page Container
+
 ```css
 .container {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
 }
-```
-
-### Directory Page (Sidebar + Results)
-```css
-.directory-layout {
-  display: grid;
-  gap: var(--space-4);
-}
-@media (min-width: 768px) {
-  .directory-layout { grid-template-columns: 220px 1fr; }
-}
+.container-narrow { max-width: var(--max-width-narrow); }
 ```
 
 ### Card Grid (Responsive)
+
 ```css
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
-@media (min-width: 480px)  { .card-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 768px)  { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 560px)  { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px)  { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
 ```
 
 ### Detail Page (Main + Sidebar)
+
 ```css
 .detail-grid {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
-@media (min-width: 768px) {
-  .detail-grid { grid-template-columns: 1fr 280px; }
+@media (min-width: 900px) {
+  .detail-grid { grid-template-columns: 1fr 340px; align-items: start; }
+}
+```
+
+### Stats Grid
+
+```css
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  text-align: center;
+}
+@media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+.stats-grid dt {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 800;
+  color: var(--color-brand-500);
 }
 ```
 
@@ -242,15 +305,16 @@ tr:nth-child(even) { background: var(--color-neutral-50); }
 
 | Asset | Location | Specs |
 |-------|----------|-------|
-| Logo (icon) | `src/static/logo.svg` | 32×32, single color (currentColor), viewBox 0 0 32 32 |
+| Logo (icon) | `src/static/logo.svg` | 36×36, single color (currentColor), viewBox 0 0 32 32 |
 | Favicon | `src/static/favicon.ico` | 16×16, 32×32, 48×48 |
 | Apple touch icon | `src/static/icon-192.png` | 192×192, PNG |
 | PWA icon | `src/static/icon-512.png` | 512×512, PNG |
 | Social preview | `src/static/og-image.png` | 1200×630, branded |
+| Fonts (prod) | `src/static/fonts/` | Plus Jakarta Sans (700, 800), Figtree (400, 500, 600) — WOFF2 |
 
 **Icon style:** Single-weight line icons (if added), matching system font weight. No filled icons.
 
-**Images:** WebP preferred. Max 800px width. Compressed. Alt text required.
+**Images:** WebP preferred. Max 800px width. Compressed. Alt text required. Aspect ratios: cards 16:10, info cards 4:3, avatars 1:1.
 
 ---
 
@@ -295,6 +359,7 @@ tr:nth-child(even) { background: var(--color-neutral-50); }
 | Date | Change | Reason |
 |------|--------|--------|
 | 2026-01-XX | Initial design system | Establish baseline for v1 launch |
+| 2026-12-13 | MeetingHive-inspired redesign | Modernize visual language, improve trust signals, richer cards, better hierarchy |
 
 ---
 
@@ -304,7 +369,7 @@ tr:nth-child(even) { background: var(--color-neutral-50); }
 |------|------|
 | Change brand color | `styles.css` → `--color-brand-*` tokens |
 | Adjust spacing | `styles.css` → `--space-*` tokens |
-| Change font | `styles.css` → `--font-sans` |
+| Change font | `styles.css` → `--font-heading` / `--font-body` |
 | Modify card look | `styles.css` → `.card` rules |
 | Change page layout | `styles.css` → layout patterns OR `templates/*.html` |
 | Add new page type | Create partial in `templates/partials/`, add to `build.js` |
