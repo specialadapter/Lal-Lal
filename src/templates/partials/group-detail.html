@@ -1,10 +1,13 @@
 <div class="detail-grid">
   <div class="detail-main">
+    {{#if image}}
+    <img src="{{image}}" alt="" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-5);">
+    {{/if}}
     <p class="detail-description">{{description}}</p>
 
     {{#if meetingTime}}
     <dl class="detail-fields">
-      <dt>Meets</dt>
+      <dt>Meeting time</dt>
       <dd>{{meetingTime}}</dd>
     </dl>
     {{/if}}
@@ -18,7 +21,7 @@
 
     {{#if contactPerson}}
     <dl class="detail-fields">
-      <dt>Contact</dt>
+      <dt>Contact person</dt>
       <dd>{{contactPerson}}</dd>
     </dl>
     {{/if}}
@@ -33,13 +36,13 @@
     {{#if email}}
     <dl class="detail-fields">
       <dt>Email</dt>
-      <dd><a href="mailto:{{email}}">{{email}}</a></dd
+      <dd><a href="mailto:{{email}}">{{email}}</a></dd>
     </dl>
     {{/if}}
 
     {{#if website}}
     <dl class="detail-fields">
-      <dt>Website / Social</dt>
+      <dt>Website</dt>
       <dd><a href="{{website}}" target="_blank" rel="noopener">{{website}}</a></dd>
     </dl>
     {{/if}}

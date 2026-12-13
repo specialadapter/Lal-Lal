@@ -4,8 +4,8 @@
   "description": "Businesses, groups, events, and local history in Lal Lal, Victoria",
   "start_url": "/Lal-Lal/",
   "display": "standalone",
-  "background_color": "#fafafa",
-  "theme_color": "#2d6a4f",
+  "background_color": "#f4f3f8",
+  "theme_color": "#7a00df",
   "icons": [
     {
       "src": "/Lal-Lal/icon-192.png",

@@ -1,5 +1,8 @@
 <div class="detail-grid">
   <div class="detail-main">
+    {{#if image}}
+    <img src="{{image}}" alt="" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-5);">
+    {{/if}}
     <p class="detail-description">{{description}}</p>
 
     {{#if location}}
@@ -8,9 +11,11 @@
       <dd>{{location}}</dd>
     </dl>
     {{/if}}
+  </div>
 
+  <aside class="detail-sidebar">
     {{#if tags}}
-    <div class="detail-tags" style="margin-top: var(--space-4);">
+    <div class="detail-tags">
       {{tags}}
     </div>
     {{/if}}
@@ -18,9 +23,5 @@
     {{#if lastVerified}}
     <p class="detail-verified">{{lastVerified}}</p>
     {{/if}}
-  </div>
-
-  <aside class="detail-sidebar">
-    <!-- Sidebar reserved for future use (related links, etc.) -->
   </aside>
 </div>
