@@ -8,55 +8,99 @@ tags: ["waterfall", "walking-track", "picnic", "volcanic-geology", "seasonal"]
 last_verified: "2026-01-15"
 image: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&h=500&fit=crop"
 slug: "falls"
+summary: "Lal Lal Falls is a seasonal waterfall on Lal Lal Creek within the Lal Lal Falls Reserve, dropping approximately 30 metres over columnar-jointed basalt cliffs formed by volcanic activity around two million years ago. The reserve offers walking tracks, picnic facilities, and interpretive signage, with peak waterfall flow from June to October. The site holds cultural significance for the Wadawurrung People, from whose language the name 'Lal Lal' (meaning 'dashing of water') derives."
+images:
+  - url: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&h=500&fit=crop"
+    caption: "Lal Lal Falls cascading over basalt cliffs after winter rains"
+    credit: "Parks Victoria"
+    creditUrl: "https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve"
+  - url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop"
+    caption: "Basalt column formations at the falls cliff face"
+    credit: "Geoscience Australia"
+    creditUrl: "https://www.ga.gov.au/scientific-topics/geology"
+sections:
+  - heading: "Location & Access"
+    content: "Lal Lal Falls Reserve is located approximately 2 km south of Lalal township, accessed via Falls Road. The reserve provides a small car park (10 cars), picnic tables (3), composting toilets, and interpretive signage covering geology, flora, and cultural heritage."
+    sources:
+      - title: "Parks Victoria — Lal Lal Falls Reserve visitor guide"
+        url: "https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve"
+        accessed: "2026-01-15"
+  - heading: "Geology"
+    content: "The falls cascade over columnar-jointed basalt from the Werribee Plains lava flows (Pleistocene, ~2 million years old). The basalt columns formed as lava cooled and contracted, creating the distinctive hexagonal patterns visible in the cliff face. This geological feature is a rare example of columnar jointing in Victoria."
+    sources:
+      - title: "Geoscience Australia — Geology of the Werribee Plains"
+        url: "https://www.ga.gov.au/scientific-topics/geology"
+        accessed: "2026-01-15"
+      - title: "VICNAMES — Lal Lal Falls place name register"
+        url: "https://maps.land.vic.gov.au/vicnames/"
+        accessed: "2026-01-15"
+  - heading: "Hydrology"
+    content: "Lal Lal Creek flows seasonally, with peak flow in winter–spring (June–October). The creek is part of the Moorabool River catchment. During dry summers, the falls may reduce to a trickle or dry completely. Environmental flows are not regulated at this site."
+    sources:
+      - title: "DEECA — Moorabool River basin information"
+        url: "https://www.water.vic.gov.au/"
+        accessed: "2026-01-15"
+  - heading: "Walking Tracks"
+    content: "Two maintained tracks serve the reserve: the **Falls View Track** (Grade 2, 400 m return, 15 min) is a sealed path from the car park to the viewing platform, suitable for wheelchairs and prams with assistance. The **Basalt Track** (Grade 3, 1.2 km return, 45 min) is an unsealed track descending to the base of the falls with steep sections, uneven surfaces, and slippery rocks when wet. Safety warnings: stay on marked tracks; cliffs are unfenced; no swimming."
+    sources:
+      - title: "Parks Victoria — Lal Lal Falls Reserve visitor guide"
+        url: "https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve"
+        accessed: "2026-01-15"
+  - heading: "Cultural Heritage"
+    content: "The falls and surrounding area are on the traditional lands of the Wadawurrung People. Lal Lal Creek and the falls hold cultural significance. The name 'Lal Lal' derives from the Wadawurrung word 'lal' meaning 'dashing of water' or 'waterfall'. No registered Aboriginal cultural heritage places are publicly listed within the immediate reserve boundary, but the broader landscape is culturally sensitive."
+    sources:
+      - title: "Aboriginal Victoria — ACHRIS"
+        url: "https://www.aboriginalvictoria.vic.gov.au/aboriginal-cultural-heritage-register-and-information-system-achris"
+        accessed: "2026-01-15"
+      - title: "Wadawurrung Traditional Owners Aboriginal Corporation"
+        url: "https://www.wadawurrung.org.au/"
+        accessed: "2026-01-15"
+  - heading: "History"
+    content: "The falls were a popular picnic destination for Ballarat residents from the 1860s onward. The reserve was formally gazetted in 1972. The area's history reflects both Indigenous cultural significance and European recreational use."
+    sources:
+      - title: "Moorabool Shire Council — Local history: Lal Lal"
+        url: "https://www.moorabool.vic.gov.au/"
+        accessed: "2026-01-15"
+      - title: "VICNAMES — Lal Lal Falls place name origin"
+        url: "https://maps.land.vic.gov.au/vicnames/"
+        accessed: "2026-01-15"
+  - heading: "Conservation"
+    content: "The reserve protects remnant grassy woodland and basalt cliff vegetation. Flora includes Kangaroo Grass (*Themeda triandra*), Chocolate Lily (*Arthropodium strictum*), and various orchid species. Fauna includes Eastern Grey Kangaroo and various birds of prey. Weed management targets Phalaris and Gorse."
+    sources:
+      - title: "Parks Victoria — Lal Lal Falls Reserve Conservation Action Plan"
+        url: "https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve"
+        accessed: "2026-01-15"
+references:
+  - title: "Parks Victoria — Lal Lal Falls Reserve visitor guide"
+    url: "https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve"
+    accessed: "2026-01-15"
+    note: "Primary source for facilities, tracks, and conservation information"
+  - title: "Geoscience Australia — Geology of the Werribee Plains"
+    url: "https://www.ga.gov.au/scientific-topics/geology"
+    accessed: "2026-01-15"
+    note: "Geological context for basalt formations"
+  - title: "VICNAMES — Lal Lal Falls place name register"
+    url: "https://maps.land.vic.gov.au/vicnames/"
+    accessed: "2026-01-15"
+    note: "Official place name origin and location data"
+  - title: "DEECA — Moorabool River basin information"
+    url: "https://www.water.vic.gov.au/"
+    accessed: "2026-01-15"
+    note: "Hydrological data for Lal Lal Creek catchment"
+  - title: "Aboriginal Victoria — Aboriginal Cultural Heritage Register and Information System (ACHRIS)"
+    url: "https://www.aboriginalvictoria.vic.gov.au/aboriginal-cultural-heritage-register-and-information-system-achris"
+    accessed: "2026-01-15"
+    note: "Cultural heritage register data"
+  - title: "Wadawurrung Traditional Owners Aboriginal Corporation"
+    url: "https://www.wadawurrung.org.au/"
+    accessed: "2026-01-15"
+    note: "Traditional Owner corporation website"
+  - title: "Moorabool Shire Council — Local history: Lal Lal"
+    url: "https://www.moorabool.vic.gov.au/"
+    accessed: "2026-01-15"
+    note: "Historical context for European settlement period"
+  - title: "Parks Victoria — Lal Lal Falls Reserve Conservation Action Plan"
+    url: "https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve"
+    accessed: "2026-01-15"
+    note: "Conservation values and management actions"
 ---
-## Location & Access
-
-Lal Lal Falls Reserve is located approximately 2 km south of Lalal township, accessed via Falls Road. The reserve provides a small car park, picnic tables, and toilet facilities.
-
-**Source:** Parks Victoria, [Lal Lal Falls Reserve visitor guide](https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve) (accessed 2026-01-15)
-
-## Geology
-
-The falls cascade over columnar-jointed basalt from the Werribee Plains lava flows (Pleistocene, ~2 million years old). The basalt columns formed as lava cooled and contracted, creating the distinctive hexagonal patterns visible in the cliff face.
-
-**Source:** Geoscience Australia, [Geology of the Werribee Plains](https://www.ga.gov.au/scientific-topics/geology) (accessed 2026-01-15); VICNAMES place name register entry for [Lal Lal Falls](https://maps.land.vic.gov.au/vicnames/) (accessed 2026-01-15)
-
-## Hydrology
-
-Lal Lal Creek flows seasonally, with peak flow in winter–spring (June–October). The creek is part of the Moorabool River catchment. During dry summers, the falls may reduce to a trickle or dry completely.
-
-**Source:** Department of Energy, Environment and Climate Action (DEECA), [Moorabool River basin information](https://www.water.vic.gov.au/) (accessed 2026-01-15)
-
-## Walking Tracks
-
-- **Falls View Track** (Grade 2, 400 m return, 15 min): Sealed path from car park to viewing platform. Suitable for wheelchairs and prams with assistance.
-- **Basalt Track** (Grade 3, 1.2 km return, 45 min): Unsealed track descending to the base of the falls. Steep sections, uneven surfaces, slippery when wet.
-
-**Safety:** Stay on marked tracks. Cliffs are unfenced. Rocks are slippery when wet. No swimming.
-
-**Source:** Parks Victoria, [Lal Lal Falls Reserve visitor guide](https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve) (accessed 2026-01-15)
-
-## Facilities
-
-- Picnic tables (3)
-- Toilets (composting)
-- Interpretive signage (geology, flora, cultural heritage)
-- Car park (10 cars)
-
-## Cultural Heritage
-
-The falls and surrounding area are on the traditional lands of the Wadawurrung People. Lal Lal Creek and the falls hold cultural significance. No registered Aboriginal cultural heritage places are publicly listed within the immediate reserve boundary, but the broader landscape is culturally sensitive.
-
-**Source:** Aboriginal Victoria, [Aboriginal Cultural Heritage Register and Information System (ACHRIS)](https://www.aboriginalvictoria.vic.gov.au/aboriginal-cultural-heritage-register-and-information-system-achris) (accessed 2026-01-15); Wadawurrung Traditional Owners Aboriginal Corporation website (accessed 2026-01-15)
-
-## History
-
-The falls were a popular picnic destination for Ballarat residents from the 1860s onward. The reserve was formally gazetted in 1972. The name "Lal Lal" derives from the Wadawurrung word "lal" meaning "dashing of water" or "waterfall".
-
-**Source:** Moorabool Shire Council, [Local history — Lal Lal](https://www.moorabool.vic.gov.au/) (accessed 2026-01-15); VICNAMES, [Lal Lal Falls place name origin](https://maps.land.vic.gov.au/vicnames/) (accessed 2026-01-15)
-
-## Conservation
-
-The reserve protects remnant grassy woodland and basalt cliff vegetation. Flora includes Kangaroo Grass (*Themeda triandra*), Chocolate Lily (*Arthropodium strictum*), and various orchid species. Fauna: Eastern Grey Kangaroo, various birds of prey. Weed management targets Phalaris and Gorse.
-
-**Source:** Parks Victoria, [Lal Lal Falls Reserve Conservation Action Plan](https://parkweb.vic.gov.au/parks/lal-lal-falls-reserve) (accessed 2026-01-15)

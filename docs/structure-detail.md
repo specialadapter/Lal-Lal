@@ -136,15 +136,94 @@
 <div class="detail-grid">
   <div class="detail-main">
     {{#if image}}<img src="{{image}}" alt="" class="detail-image">{{/if}}
-    <p class="detail-description">{{description}}</p>
-    {{#if location}}<dl class="detail-fields"><dt>Location</dt><dd>{{location}}</dd></dl>{{/if}}
-    {{#if tags}}<div class="detail-tags">{{tags}}</div>{{/if}}
+
+    {{#if summary}}
+    <div class="info-summary" role="complementary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <p>{{summary}}</p>
+    </div>
+    {{/if}}
+
+    <div class="detail-description">{{description}}</div>
+
+    {{#if images}}
+    <div class="info-gallery" aria-label="Images">
+      {{#each images}}
+      <figure class="info-figure">
+        <img src="{{url}}" alt="{{caption}}" loading="lazy" class="info-image">
+        <figcaption class="info-caption">
+          {{caption}}
+          {{#if credit}}
+          <span class="info-credit">— {{#if creditUrl}}<a href="{{creditUrl}}" target="_blank" rel="noopener">{{credit}}</a>{{else}}{{credit}}{{/if}}</span>
+          {{/if}}
+        </figcaption>
+      </figure>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if sections}}
+    <div class="info-sections">
+      {{#each sections}}
+      <section class="info-section" aria-labelledby="section-{{@index}}">
+        <h2 id="section-{{@index}}">{{heading}}</h2>
+        <div class="info-content">{{content}}</div>
+        {{#if sources}}
+        <div class="info-sources" aria-label="Sources for this section">
+          {{#each sources}}
+          <cite class="info-source" data-source-title="{{title}}" data-source-url="{{url}}" data-source-accessed="{{accessed}}">
+            <a href="{{url}}" target="_blank" rel="noopener" class="footnote-ref" aria-describedby="footnote-tooltip-{{@index}}">[{{@index}}]</a>
+            <span id="footnote-tooltip-{{@index}}" class="footnote-tooltip" role="tooltip">
+              <span class="footnote-tooltip-title">{{title}}</span>
+              {{#if accessed}}<span class="footnote-tooltip-accessed">Accessed {{accessed}}</span>{{/if}}
+            </span>
+          </cite>
+          {{/each}}
+        </div>
+        {{/if}}
+      </section>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if location}}
+    <dl class="detail-fields">
+      <dt>Location</dt>
+      <dd>{{location}}</dd>
+    </dl>
+    {{/if}}
+
+    {{#if tags}}
+    <div class="detail-tags">
+      {{tags}}
+    </div>
+    {{/if}}
   </div>
 
   <aside class="detail-sidebar">
     {{#if lastVerified}}<p class="detail-verified">{{lastVerified}}</p>{{/if}}
   </aside>
 </div>
+
+{{#if references}}
+<footer class="info-references" aria-labelledby="references-heading">
+  <h2 id="references-heading">References &amp; Acknowledgments</h2>
+  <p class="references-acknowledgment">
+    We deeply appreciate the contributions of the individuals and organisations whose publicly available work has made this page possible. If you are a rights holder and would like content removed or corrected, please use the <strong>Add Listing</strong> button in the top-right corner to submit a request. We apologise in advance for any errors or omissions that may have been introduced during the AI-assisted compilation of this information.
+  </p>
+  <ol class="references-list">
+    {{#each references}}
+    <li class="reference-item">
+      <cite>
+        <a href="{{url}}" target="_blank" rel="noopener">{{title}}</a>
+        {{#if accessed}}<span class="reference-accessed"> (accessed {{accessed}})</span>{{/if}}
+        {{#if note}}<span class="reference-note">{{note}}</span>{{/if}}
+      </cite>
+    </li>
+    {{/each}}
+  </ol>
+</footer>
+{{/if}}
 ```
 
 ## Immutable Rules (All Detail Pages)
@@ -159,6 +238,18 @@
 | **Field order per type** | Fixed per partials above — do not reorder |
 | **Back link** | In footer: SVG chevron + "Back to [List page]" |
 
+## Info Page Specific Rules
+
+| Rule | Detail |
+|------|--------|
+| **Summary box** | `.info-summary` appears after hero image, before description; visually distinct with `role="complementary"` |
+| **Image gallery** | `.info-gallery` contains `<figure class="info-figure">` with `<img class="info-image">` + `<figcaption class="info-caption">` (caption + optional credit link) |
+| **Sections** | Each section is `<section class="info-section">` with `<h2>` heading, `.info-content`, optional `.info-sources` with footnote refs |
+| **Footnote references** | Inline `<cite class="info-source">` with `<a class="footnote-ref">[n]</a>` + CSS tooltip (`role="tooltip"`) showing title + access date |
+| **References footer** | `<footer class="info-references">` with `<h2>`, acknowledgment paragraph (includes CTA to Add Listing + AI disclaimer), `<ol class="references-list">` of `<li class="reference-item"><cite>...</cite></li>` |
+| **Heading hierarchy** | Page h1 → section h2s → references h2 (no h3+ in current structure) |
+| **Source attribution** | Every section source and reference must have publicly accessible URL and access date (YYYY-MM-DD) |
+
 ## Type-Specific Field Order
 
 | Type | Main Column Fields (in order) | Sidebar Fields (in order) |
@@ -166,7 +257,7 @@
 | Business | image → description → address → phone → email → website → hours → tags | rating → price → contact → verified |
 | Group | image → description → meeting time → meeting location → contact person → phone → email → website → tags | rating → verified |
 | Event | image → description → date → time → location → cost → booking → recurring → tags | rating → cost → verified |
-| Info | image → description → location → tags | verified |
+| Info | image → summary → description → images (gallery) → sections (heading → content → sources) → location → tags → references (footer) | verified |
 
 ## Allowed Visual Changes (Tokens Only)
 
@@ -177,4 +268,24 @@ Edit `src/styles.css`:
 - Main column: image styling (aspect-ratio, border-radius), description typography, `dl.detail-fields` styling (dt/dd spacing, colors), tags styling
 - Sidebar: block spacing, divider styling, rating/price/contact typography, verified timestamp styling
 - Back link: button/link styling
+
+### Info Page Specific Visual Tokens
+- `.info-summary`: background, border, padding, border-radius, typography
+- `.info-gallery`: grid layout, gap, responsive columns
+- `.info-figure`: margins, figure styling
+- `.info-image`: aspect-ratio, border-radius, object-fit
+- `.info-caption`: font-size, color, alignment
+- `.info-credit`: link styling, hover effects
+- `.info-section`: margins, padding
+- `.info-content`: typography, line-height
+- `.info-sources`: spacing, display
+- `.info-source`: inline display
+- `.footnote-ref`: superscript styling, link color, cursor
+- `.footnote-tooltip`: absolute positioning, background, padding, border-radius, shadow, opacity transition
+- `.info-references`: margins, padding, border-top
+- `.references-acknowledgment`: font-size, color, line-height
+- `.references-list`: list styling, spacing
+- `.reference-item`: margins, padding
+- `.reference-accessed`: color, font-size
+- `.reference-note`: font-style, color
 - All spacing via `--space-*`, colors via `--color-*`, typography via `--font-*`

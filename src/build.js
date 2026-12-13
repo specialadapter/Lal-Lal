@@ -158,6 +158,14 @@ function readContentDir(type) {
     });
 }
 
+function readSectionContent(sectionName) {
+  const filePath = path.join(CONTENT_DIR, 'sections', `${sectionName}.md`);
+  if (!fs.existsSync(filePath)) return {};
+  const raw = fs.readFileSync(filePath, 'utf-8');
+  const { data } = matter(raw);
+  return data;
+}
+
 function validateAll() {
   const errors = [];
   const allItems = [];
@@ -325,6 +333,9 @@ async function build() {
 
   // ─── Generate pages ────────────────────────────────────────────────────
 
+  // Read section content (hero, etc.)
+  const heroContent = readSectionContent('hero');
+
   // Homepage (directory with featured sections)
   const featuredBusinesses = businesses.slice(0, 6).map(item => {
     const v = item.validated;
@@ -409,6 +420,13 @@ async function build() {
     eventCount: events.length,
     infoCount: infoPages.length,
     basePath: BASE_PATH,
+    // Hero section content from content/sections/hero.md
+    heroTitleLine1: heroContent.title_line_1 || 'Lal Lal',
+    heroTitleLine2: heroContent.title_line_2 || 'Uncovered',
+    heroSubtitle: heroContent.subtitle || 'Discover local businesses, community groups, upcoming events, and the stories that make this place home.',
+    heroCtaText: heroContent.cta_text || 'Find local businesses',
+    heroCtaUrl: heroContent.cta_url || '/businesses.html',
+    heroCtaAriaLabel: heroContent.cta_aria_label || 'Find local businesses',
   }));
 
   // Directory pages
@@ -580,16 +598,112 @@ async function build() {
     }));
   }
 
+  // Helper: render info page sections with sources (footnote refs)
+  function renderInfoSections(sections) {
+    if (!sections || sections.length === 0) return '';
+    return sections.map((section, sectionIndex) => {
+      let sourcesHtml = '';
+      if (section.sources && section.sources.length > 0) {
+        sourcesHtml = `
+        <div class="info-sources" aria-label="Sources for this section">
+          ${section.sources.map((source, sourceIndex) => {
+            const refNum = sourceIndex + 1;
+            const tooltipId = `footnote-tooltip-${sectionIndex}-${sourceIndex}`;
+            return `
+            <cite class="info-source" data-source-title="${escapeHtml(source.title)}" data-source-url="${escapeHtml(source.url)}" data-source-accessed="${escapeHtml(source.accessed || '')}">
+              <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener" class="footnote-ref" aria-describedby="${tooltipId}">[${refNum}]</a>
+              <span id="${tooltipId}" class="footnote-tooltip" role="tooltip">
+                <span class="footnote-tooltip-title">${escapeHtml(source.title)}</span>
+                ${source.accessed ? `<span class="footnote-tooltip-accessed">Accessed ${escapeHtml(source.accessed)}</span>` : ''}
+              </span>
+            </cite>`;
+          }).join('')}
+        </div>`;
+      }
+      return `
+      <section class="info-section" aria-labelledby="section-${sectionIndex}">
+        <h2 id="section-${sectionIndex}">${escapeHtml(section.heading)}</h2>
+        <div class="info-content">${section.content}</div>
+        ${sourcesHtml}
+      </section>`;
+    }).join('');
+  }
+
+  // Helper: render info page image gallery
+  function renderInfoImages(images) {
+    if (!images || images.length === 0) return '';
+    return `
+    <div class="info-gallery" aria-label="Images">
+      ${images.map(img => `
+      <figure class="info-figure">
+        <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.caption)}" loading="lazy" class="info-image">
+        <figcaption class="info-caption">
+          ${escapeHtml(img.caption)}
+          ${img.credit ? `<span class="info-credit">— ${img.creditUrl ? `<a href="${escapeHtml(img.creditUrl)}" target="_blank" rel="noopener">${escapeHtml(img.credit)}</a>` : escapeHtml(img.credit)}</span>` : ''}
+        </figcaption>
+      </figure>`).join('')}
+    </div>`;
+  }
+
+  // Helper: render info page references footer
+  function renderInfoReferences(references) {
+    if (!references || references.length === 0) return '';
+    return `
+    <footer class="info-references" aria-labelledby="references-heading">
+      <h2 id="references-heading">References &amp; Acknowledgments</h2>
+      <p class="references-acknowledgment">
+        We deeply appreciate the contributions of the individuals and organisations whose publicly available work has made this page possible. If you are a rights holder and would like content removed or corrected, please use the <strong>Add Listing</strong> button in the top-right corner to submit a request. We apologise in advance for any errors or omissions that may have been introduced during the AI-assisted compilation of this information.
+      </p>
+      <ol class="references-list">
+        ${references.map((ref, index) => `
+        <li class="reference-item">
+          <cite>
+            <a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener">${escapeHtml(ref.title)}</a>
+            ${ref.accessed ? `<span class="reference-accessed"> (accessed ${escapeHtml(ref.accessed)})</span>` : ''}
+            ${ref.note ? `<span class="reference-note">${escapeHtml(ref.note)}</span>` : ''}
+          </cite>
+        </li>`).join('')}
+      </ol>
+    </footer>`;
+  }
+
+  // Helper: escape HTML
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
   for (const item of infoPages) {
     const v = item.validated;
+    
+    // Pre-render complex fields
+    const summaryHtml = v.summary ? `
+    <div class="info-summary" role="complementary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <p>${escapeHtml(v.summary)}</p>
+    </div>` : '';
+    
+    const imagesHtml = renderInfoImages(v.images);
+    const sectionsHtml = renderInfoSections(v.sections);
+    const referencesHtml = renderInfoReferences(v.references);
+
     const detailHtml = renderTemplate('partials/info-detail', {
       name: v.name,
       category: getCategoryDisplayName(v.category, 'info'),
       description: v.description,
       location: v.location || '',
-      tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
+      tags: (v.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join(''),
       lastVerified: v.last_verified ? `Last verified: ${v.last_verified}` : '',
       image: v.image || '',
+      summaryHtml,
+      imagesHtml,
+      sectionsHtml,
+      referencesHtml,
     });
 
     const infoUrl = `${BASE_PATH}/${item.slug}/`;
