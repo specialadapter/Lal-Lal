@@ -3,7 +3,55 @@
     {{#if image}}
     <img src="{{image}}" alt="" class="detail-image">
     {{/if}}
-    <p class="detail-description">{{description}}</p>
+
+    {{#if summary}}
+    <div class="info-summary" role="complementary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Summary</h2>
+      <p>{{summary}}</p>
+    </div>
+    {{/if}}
+
+    <div class="detail-description">{{description}}</div>
+
+    {{#if images}}
+    <div class="info-gallery" aria-label="Images">
+      {{#each images}}
+      <figure class="info-figure">
+        <img src="{{url}}" alt="{{caption}}" loading="lazy" class="info-image">
+        <figcaption class="info-caption">
+          {{caption}}
+          {{#if credit}}
+          <span class="info-credit">— {{#if creditUrl}}<a href="{{creditUrl}}" target="_blank" rel="noopener">{{credit}}</a>{{else}}{{credit}}{{/if}}</span>
+          {{/if}}
+        </figcaption>
+      </figure>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if sections}}
+    <div class="info-sections">
+      {{#each sections}}
+      <section class="info-section" aria-labelledby="section-{{@index}}">
+        <h2 id="section-{{@index}}">{{heading}}</h2>
+        <div class="info-content">{{content}}</div>
+        {{#if sources}}
+        <div class="info-sources" aria-label="Sources for this section">
+          {{#each sources}}
+          <cite class="info-source" data-source-title="{{title}}" data-source-url="{{url}}" data-source-accessed="{{accessed}}">
+            <a href="{{url}}" target="_blank" rel="noopener" class="footnote-ref" aria-describedby="footnote-tooltip-{{@index}}">[{{@index}}]</a>
+            <span id="footnote-tooltip-{{@index}}" class="footnote-tooltip" role="tooltip">
+              <span class="footnote-tooltip-title">{{title}}</span>
+              {{#if accessed}}<span class="footnote-tooltip-accessed">Accessed {{accessed}}</span>{{/if}}
+            </span>
+          </cite>
+          {{/each}}
+        </div>
+        {{/if}}
+      </section>
+      {{/each}}
+    </div>
+    {{/if}}
 
     {{#if location}}
     <dl class="detail-fields">
@@ -25,3 +73,23 @@
     {{/if}}
   </aside>
 </div>
+
+{{#if references}}
+<footer class="info-references" aria-labelledby="references-heading">
+  <h2 id="references-heading">References &amp; Acknowledgments</h2>
+  <p class="references-acknowledgment">
+    We deeply appreciate the contributions of the individuals and organisations whose publicly available work has made this page possible. If you are a rights holder and would like content removed or corrected, please use the <strong>Add Listing</strong> button in the top-right corner to submit a request. We apologise in advance for any errors or omissions that may have been introduced during the AI-assisted compilation of this information.
+  </p>
+  <ol class="references-list">
+    {{#each references}}
+    <li class="reference-item">
+      <cite>
+        <a href="{{url}}" target="_blank" rel="noopener">{{title}}</a>
+        {{#if accessed}}<span class="reference-accessed"> (accessed {{accessed}})</span>{{/if}}
+        {{#if note}}<span class="reference-note">{{note}}</span>{{/if}}
+      </cite>
+    </li>
+    {{/each}}
+  </ol>
+</footer>
+{{/if}}
