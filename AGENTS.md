@@ -1,4 +1,4 @@
-# AGENTS.md — LalLal.com AI Assistant Guide
+# AGENTS.md — Lal Lal AI Assistant Guide
 
 ## Project Summary
 Community directory for Lalal, Victoria. Static site on GitHub Pages. Content in Markdown (content/). Custom Node build (src/build.js). Single CSS file. Service Worker for offline. No JavaScript framework.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// LalLal.com — dev server with live reload
+// Lal Lal — dev server with live reload
 // Serves public/, watches content/ + src/ → rebuilds on change
 
 import serveHandler from 'serve-handler';

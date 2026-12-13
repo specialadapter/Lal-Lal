@@ -1,4 +1,4 @@
-# Decision Log — LalLal.com
+# Decision Log — Lal Lal
 
 > Record of significant decisions. Format: Date | Decision | Rationale | Alternatives Considered
 

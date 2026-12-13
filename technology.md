@@ -1,12 +1,12 @@
-# Technology Choices — LalLal.com
+# Technology Choices — Lal Lal
 
-> This document explains the technical decisions behind LalLal.com in plain language. It's written for anyone — community members, future employers, or curious neighbours — who wants to understand *why* the site works the way it does, without needing a computer science degree.
+> This document explains the technical decisions behind Lal Lal in plain language. It's written for anyone — community members, future employers, or curious neighbours — who wants to understand *why* the site works the way it does, without needing a computer science degree.
 
 ---
 
 ## The short version
 
-LalLal.com is a **static website** — think of it like a printed brochure that gets reprinted automatically whenever something changes. There's no database, no server, no complex machinery behind the scenes. Content lives in plain text files. A simple script turns those files into the website you visit. The whole thing runs on GitHub's free hosting.
+Lal Lal is a **static website** — think of it like a printed brochure that gets reprinted automatically whenever something changes. There's no database, no server, no complex machinery behind the scenes. Content lives in plain text files. A simple script turns those files into the website you visit. The whole thing runs on GitHub's free hosting.
 
 This approach keeps costs at **$0/month**, makes the site **fast and reliable** even on patchy rural internet, and means **anyone can contribute** without learning special tools.
 
@@ -67,7 +67,7 @@ last_verified: "2026-01-15"
 **Why this matters:**
 - **$0 hosting bill, forever** — no server to rent, patch, or monitor
 - **Fast in Australia** — GitHub's Sydney/Melbourne edge servers deliver pages in milliseconds
-- **HTTPS and custom domain included** — `lalal.com` works securely out of the box
+- **HTTPS and custom domain included** — `lallal.com` works securely out of the box
 - **Battle-tested** — the same infrastructure runs millions of sites, including government and enterprise
 
 **Trade-off:** No server-side smarts (databases, user accounts, dynamic search). For a directory of ~200 listings, this is the right call. If we outgrow it, the content files move unchanged to any other platform.

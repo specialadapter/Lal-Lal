@@ -1,6 +1,6 @@
-# LalLal.com — Community Directory for Lalal, Victoria
+# Lal Lal — Community Directory for Lal Lal, Victoria
 
-> A simple, community-run directory of local businesses, groups, and events in **Lalal** (L-A-L space L-A-L), Victoria, Australia.
+> A simple, community-run directory of local businesses, groups, and events in **Lal Lal** (L-A-L space L-A-L), Victoria, Australia.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](.github/ISSUE_TEMPLATE/)
@@ -13,7 +13,7 @@ I'm Dale. I moved to Lalal and found myself naturally introducing people to each
 
 This project is a quiet digital extension of that: a place where anyone can find *what's here* and *what's on*, without pressure to join, sign up, or be visible. No accounts. No tracking. Just useful information, maintained by locals, for locals.
 
-**LalLal.com** is also a personal learning project. I'm building it to grow my skills in public — designing, shipping, and maintaining a real web product. The [technology choices document](technology.md) explains the stack and the reasoning behind each decision.
+**Lal Lal** is also a personal learning project. I'm building it to grow my skills in public — designing, shipping, and maintaining a real web product. The [technology choices document](technology.md) explains the stack and the reasoning behind each decision.
 
 ---
 
@@ -78,6 +78,6 @@ MIT — free to use, adapt, and share. See [LICENSE](LICENSE).
 
 ## Contact
 
-**Dale** — [@yourhandle](https://github.com/yourhandle) / dale@lalal.com
+**Dale** — [@yourhandle](https://github.com/yourhandle) / dale@lallal.com
 
 *Built with care for the Lalal community. If you're local and want to chat about what's missing, [open an issue](https://github.com/<your-username>/<repo-name>/issues/new) or find me at the general store.*
