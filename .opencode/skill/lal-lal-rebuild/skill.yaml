@@ -1,0 +1,8 @@
+name: "Lal Lal Directory Rebuild"
+description: "Regenerate all HTML pages from data.json templates"
+version: "1.0.0"
+tools:
+  - read
+  - write
+  - execute
+  - glob

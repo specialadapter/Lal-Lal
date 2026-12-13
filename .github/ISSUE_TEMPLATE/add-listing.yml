@@ -1,0 +1,139 @@
+name: Add a listing
+description: Add a new business, community group, event, or info page to the directory
+title: "[Add] "
+labels: ["type:add", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for adding something to the Lalal directory! Please fill in what you can — required fields are marked.
+
+  - type: dropdown
+    id: listing-type
+    attributes:
+      label: What type of listing?
+      options:
+        - Business (café, shop, trade, service, etc.)
+        - Community group (club, playgroup, Landcare, etc.)
+        - Event (market, workshop, fundraiser, recurring meetup)
+        - Info page (history, geography, landmark)
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: "e.g. Café Mary / Lalal Landcare / Autumn Market / Lal Lal Falls"
+    validations:
+      required: true
+
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: Pick the closest match (used for grouping)
+      placeholder: "cafe / community / market / natural-feature"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A few sentences. What makes it special? What would a newcomer want to know?
+      placeholder: "Morning coffee, toasties, and the best vanilla slice in the district. Outdoor seating, dog-friendly."
+    validations:
+      required: true
+
+  - type: input
+    id: address
+    attributes:
+      label: Street address
+      placeholder: "12 Main St, Lalal VIC 3352"
+    validations:
+      required: false
+
+  - type: input
+    id: phone
+    attributes:
+      label: Phone
+      placeholder: "+61 3 5555 0123"
+    validations:
+      required: false
+
+  - type: input
+    id: email
+    attributes:
+      label: Email
+      placeholder: "mary@cafemary.com.au"
+    validations:
+      required: false
+
+  - type: input
+    id: website
+    attributes:
+      label: Website / Facebook / Instagram
+      placeholder: "https://cafemary.com.au or @cafemarylalal"
+    validations:
+      required: false
+
+  - type: textarea
+    id: hours
+    attributes:
+      label: Opening hours / Meeting times
+      description: One line per day. For events: date(s) and start/end times.
+      placeholder: |
+        monday: 7:00–15:00
+        tuesday: 7:00–15:00
+        wednesday: closed
+        thursday: 7:00–15:00
+        friday: 7:00–19:00
+        saturday: 8:00–14:00
+        sunday: closed
+    validations:
+      required: false
+
+  - type: input
+    id: coordinates
+    attributes:
+      label: Coordinates (lat, lon)
+      description: Optional — helps with future map view. Find via Google Maps right-click → "What's here?"
+      placeholder: "-37.5678, 143.8421"
+    validations:
+      required: false
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (comma-separated)
+      description: Keywords for discovery: coffee, breakfast, takeaway, wheelchair-accessible, kids-welcome, free-entry, etc.
+      placeholder: "coffee, breakfast, takeaway, wheelchair-accessible"
+    validations:
+      required: false
+
+  - type: input
+    id: contact-name
+    attributes:
+      label: Your name (optional)
+      description: So I can thank you or ask follow-ups
+    validations:
+      required: false
+
+  - type: input
+    id: contact-email
+    attributes:
+      label: Your email (optional)
+      description: Only used if I need to clarify something
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification
+      options:
+        - label: I've verified this information is current (called/visited/checked website recently)
+          required: false
+        - label: I'm the owner/organiser (or have their permission to list this)
+          required: false

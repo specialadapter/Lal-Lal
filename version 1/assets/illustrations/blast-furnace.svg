@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <!-- Brick texture pattern -->
+    <pattern id="brick-texture" x="0" y="0" width="40" height="20" patternUnits="userSpaceOnUse">
+      <rect width="40" height="20" fill="#8B3A2B"/>
+      <rect x="0" y="0" width="39" height="19" fill="none" stroke="#6B2D1F" stroke-width="0.5"/>
+      <rect x="20" y="20" width="39" height="19" fill="none" stroke="#6B2D1F" stroke-width="0.5"/>
+    </pattern>
+    <pattern id="brick-texture-dark" x="0" y="0" width="40" height="20" patternUnits="userSpaceOnUse">
+      <rect width="40" height="20" fill="#6B2D1F"/>
+      <rect x="0" y="0" width="39" height="19" fill="none" stroke="#4A1F15" stroke-width="0.5"/>
+    </pattern>
+    <pattern id="mortar-lines" x="0" y="0" width="800" height="600" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="800" y2="0" stroke="#5D281A" stroke-width="0.5" opacity="0.3"/>
+      <line x1="0" y1="20" x2="800" y2="20" stroke="#5D281A" stroke-width="0.5" opacity="0.3"/>
+    </pattern>
+    <!-- Gradients -->
+    <linearGradient id="sky-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8DCC8"/>
+      <stop offset="40%" stop-color="#F2E8D0"/>
+      <stop offset="100%" stop-color="#F5F0E8"/>
+    </linearGradient>
+    <linearGradient id="brick-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A04A35"/>
+      <stop offset="50%" stop-color="#8B3A2B"/>
+      <stop offset="100%" stop-color="#6B2D1F"/>
+    </linearGradient>
+    <linearGradient id="brick-gradient-lit" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C45D3A"/>
+      <stop offset="50%" stop-color="#A04A35"/>
+      <stop offset="100%" stop-color="#8B3A2B"/>
+    </linearGradient>
+    <radialGradient id="glow-gradient" cx="50%" cy="70%" r="60%">
+      <stop offset="0%" stop-color="#D97A5A" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#B84A29" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#8B3A2B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#3D251A" flood-opacity="0.25"/>
+    </filter>
+    <filter id="inner-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#sky-gradient)"/>
+
+  <!-- Distant ranges -->
+  <path d="M-50,420 Q100,340 200,380 Q300,320 400,360 Q500,300 600,350 Q700,280 800,340 Q850,400 850,600 L-50,600 Z" fill="#D4C4A8" opacity="0.6"/>
+  <path d="M-50,460 Q150,380 250,430 Q350,360 450,410 Q550,350 650,400 Q750,340 850,400 L850,600 L-50,600 Z" fill="#C4B098" opacity="0.5"/>
+
+  <!-- Foreground grass/bush -->
+  <ellipse cx="400" cy="580" rx="450" ry="120" fill="#2D4A3E" opacity="0.3"/>
+  <ellipse cx="400" cy="560" rx="420" ry="100" fill="#3D6B4F" opacity="0.25"/>
+
+  <!-- Blast Furnace Stack (main tower) -->
+  <g filter="url(#soft-shadow)">
+    <!-- Main stack body -->
+    <path d="M300,480 L310,120 Q320,100 340,100 L460,100 Q480,100 490,120 L500,480 Z" fill="url(#brick-gradient)"/>
+    <rect x="310" y="120" width="180" height="360" fill="url(#brick-texture)"/>
+
+    <!-- Stack top - corbelled brickwork -->
+    <path d="M295,120 L305,100 Q320,90 340,90 L460,90 Q480,90 495,100 L505,120 Z" fill="url(#brick-gradient-dark)"/>
+    <rect x="305" y="100" width="190" height="20" fill="url(#brick-texture-dark)"/>
+
+    <!-- Chimney crown -->
+    <ellipse cx="400" cy="90" rx="110" ry="8" fill="#4A1F15"/>
+    <ellipse cx="400" cy="88" rx="105" ry="6" fill="#5D281A"/>
+
+    <!-- Arched openings (fireboxes) -->
+    <g fill="#2D1510">
+      <path d="M340,200 Q340,180 360,180 L440,180 Q460,180 460,200 Z"/>
+      <rect x="360" y="180" width="100" height="20"/>
+      <path d="M340,280 Q340,260 360,260 L440,260 Q460,260 460,280 Z"/>
+      <rect x="360" y="260" width="100" height="20"/>
+      <path d="M340,360 Q340,340 360,340 L440,340 Q460,340 460,360 Z"/>
+      <rect x="360" y="340" width="100" height="20"/>
+    </g>
+
+    <!-- Glow from fireboxes -->
+    <g fill="url(#glow-gradient)">
+      <ellipse cx="400" cy="190" rx="60" ry="25" opacity="0.6"/>
+      <ellipse cx="400" cy="270" rx="60" ry="25" opacity="0.5"/>
+      <ellipse cx="400" cy="350" rx="60" ry="25" opacity="0.4"/>
+    </g>
+
+    <!-- Decorative brick bands -->
+    <g fill="none" stroke="#5D281A" stroke-width="2" opacity="0.4">
+      <line x1="310" y1="160" x2="490" y2="160"/>
+      <line x1="310" y1="240" x2="490" y2="240"/>
+      <line x1="310" y1="320" x2="490" y2="320"/>
+      <line x1="310" y1="400" x2="490" y2="400"/>
+      <line x1="310" y1="440" x2="490" y2="440"/>
+    </g>
+
+    <!-- Base foundation -->
+    <rect x="285" y="480" width="230" height="40" rx="3" fill="#4A1F15"/>
+    <rect x="285" y="480" width="230" height="40" rx="3" fill="url(#brick-texture-dark)"/>
+  </g>
+
+  <!-- Engine house (side building) -->
+  <g filter="url(#soft-shadow)">
+    <path d="M180,480 L180,300 Q180,280 200,280 L340,280 Q360,280 360,300 L360,480 Z" fill="url(#brick-gradient)"/>
+    <rect x="180" y="300" width="180" height="180" fill="url(#brick-texture)"/>
+    <!-- Roof -->
+    <path d="M170,300 L270,240 L370,300 Z" fill="#4A1F15"/>
+    <path d="M175,300 L270,248 L365,300 Z" fill="#5D281A"/>
+    <!-- Window -->
+    <rect x="210" y="330" width="60" height="80" rx="3" fill="#1A0D08"/>
+    <line x1="240" y1="330" x2="240" y2="410" stroke="#3D251A" stroke-width="2"/>
+    <line x1="210" y1="370" x2="270" y2="370" stroke="#3D251A" stroke-width="2"/>
+  </g>
+
+  <!-- Chimney stack (tall, thin) -->
+  <g filter="url(#soft-shadow)">
+    <path d="M560,480 L565,180 Q570,165 580,165 L620,165 Q630,165 635,180 L640,480 Z" fill="url(#brick-gradient)"/>
+    <rect x="565" y="180" width="70" height="300" fill="url(#brick-texture)"/>
+    <!-- Top -->
+    <ellipse cx="590" cy="165" rx="40" ry="6" fill="#4A1F15"/>
+    <ellipse cx="590" cy="163" rx="36" ry="4" fill="#5D281A"/>
+    <!-- Smoke -->
+    <g opacity="0.4" fill="#6B5B4F">
+      <ellipse cx="610" cy="140" rx="25" ry="30" transform="rotate(-15 610 140)"/>
+      <ellipse cx="630" cy="110" rx="30" ry=25 transform="rotate(-10 630 110)"/>
+      <ellipse cx="655" cy="85" rx="35" ry=20 transform="rotate(-5 655 85)"/>
+    </g>
+  </g>
+
+  <!-- Railway siding (foreground) -->
+  <g fill="#3D251A">
+    <rect x="50" y="500" width="700" height="4" rx="2"/>
+    <rect x="50" y="510" width="700" height="4" rx="2"/>
+    <!-- Sleepers -->
+    <g fill="#4A3020">
+      <rect x="60" y="496" width="12" height="22" rx="1"/>
+      <rect x="120" y="496" width="12" height="22" rx="1"/>
+      <rect x="180" y="496" width="12" height="22" rx="1"/>
+      <rect x="240" y="496" width="12" height="22" rx="1"/>
+      <rect x="300" y="496" width="12" height="22" rx="1"/>
+      <rect x="360" y="496" width="12" height="22" rx="1"/>
+      <rect x="420" y="496" width="12" height="22" rx="1"/>
+      <rect x="480" y="496" width="12" height="22" rx="1"/>
+      <rect x="540" y="496" width="12" height="22" rx="1"/>
+      <rect x="600" y="496" width="12" height="22" rx="1"/>
+      <rect x="660" y="496" width="12" height="22" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Piles of charcoal/ore -->
+  <g>
+    <ellipse cx="150" cy="500" rx="60" ry="25" fill="#2D1A15" opacity="0.8"/>
+    <ellipse cx="150" cy="495" rx="55" ry="20" fill="#3D251A" opacity="0.6"/>
+    <ellipse cx="650" cy="505" rx="45" ry="20" fill="#5D4035" opacity="0.7"/>
+    <ellipse cx="650" cy="500" rx="40" ry="15" fill="#6D4C3A" opacity="0.5"/>
+  </g>
+
+  <!-- Foreground grass tufts -->
+  <g fill="#2D4A3E" opacity="0.5">
+    <path d="M80,520 Q85,500 90,520 Q95,500 100,520"/>
+    <path d="M200,515 Q205,495 210,515 Q215,495 220,515"/>
+    <path d="M720,518 Q725,498 730,518 Q735,498 740,518"/>
+    <path d="M400,525 Q405,505 410,525 Q415,505 420,525"/>
+  </g>
+
+  <!-- Wadawurrung acknowledgment marker (subtle) -->
+  <circle cx="750" cy="550" r="30" fill="none" stroke="#B8945C" stroke-width="1.5" opacity="0.4"/>
+  <text x="750" y="555" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#B8945C" opacity="0.5">🪶</text>
+</svg>

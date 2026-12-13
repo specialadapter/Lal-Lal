@@ -1,0 +1,59 @@
+<div class="detail-grid">
+  <div class="detail-main">
+    <p class="detail-description">{{description}}</p>
+
+    {{#if meetingTime}}
+    <dl class="detail-fields">
+      <dt>Meets</dt>
+      <dd>{{meetingTime}}</dd>
+    </dl>
+    {{/if}}
+
+    {{#if meetingLocation}}
+    <dl class="detail-fields">
+      <dt>Location</dt>
+      <dd>{{meetingLocation}}</dd>
+    </dl>
+    {{/if}}
+
+    {{#if contactPerson}}
+    <dl class="detail-fields">
+      <dt>Contact</dt>
+      <dd>{{contactPerson}}</dd>
+    </dl>
+    {{/if}}
+
+    {{#if phone}}
+    <dl class="detail-fields">
+      <dt>Phone</dt>
+      <dd><a href="tel:{{phone}}">{{phone}}</a></dd>
+    </dl>
+    {{/if}}
+
+    {{#if email}}
+    <dl class="detail-fields">
+      <dt>Email</dt>
+      <dd><a href="mailto:{{email}}">{{email}}</a></dd
+    </dl>
+    {{/if}}
+
+    {{#if website}}
+    <dl class="detail-fields">
+      <dt>Website / Social</dt>
+      <dd><a href="{{website}}" target="_blank" rel="noopener">{{website}}</a></dd>
+    </dl>
+    {{/if}}
+  </div>
+
+  <aside class="detail-sidebar">
+    {{#if tags}}
+    <div class="detail-tags">
+      {{tags}}
+    </div>
+    {{/if}}
+
+    {{#if lastVerified}}
+    <p class="detail-verified">{{lastVerified}}</p>
+    {{/if}}
+  </aside>
+</div>

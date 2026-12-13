@@ -1,0 +1,7 @@
+name: "Lal Lal Link Checker"
+description: "Verify all internal and external links return 200/301"
+version: "1.0.0"
+tools:
+  - execute
+  - read
+  - write

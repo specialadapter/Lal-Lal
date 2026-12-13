@@ -1,0 +1,52 @@
+name: General feedback
+description: Suggest a feature, report a bug, or share thoughts
+title: "[Feedback] "
+labels: ["type:feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        All feedback welcome — ideas, bugs, "this is confusing", "would love X feature", etc.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Feature idea
+        - Bug / something broken
+        - Design / usability
+        - Content suggestion (new category, tag, field)
+        - Technical / performance
+        - Accessibility
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What's on your mind?
+      description: Be as specific as you can. Screenshots welcome (drag & drop below).
+      placeholder: |
+        The search doesn't find "cafe" when I type "café" with the accent.
+        Happens on mobile Safari.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (optional)
+      description: Who are you? Local? Visitor? New resident? What were you trying to do?
+      placeholder: "New to town, trying to find a GP. Search didn't show the medical centre."
+    validations:
+      required: false
+
+  - type: input
+    id: contact-email
+    attributes:
+      label: Your email (optional)
+      description: Only if you're open to a follow-up question
+    validations:
+      required: false

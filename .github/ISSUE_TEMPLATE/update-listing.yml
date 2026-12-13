@@ -1,0 +1,64 @@
+name: Update a listing
+description: Correct hours, contact details, description, or other info for an existing listing
+title: "[Update] "
+labels: ["type:update", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for keeping the directory accurate! Fill in what you know.
+
+  - type: input
+    id: listing-name
+    attributes:
+      label: Exact name of the listing (as it appears on the site)
+      placeholder: "Café Mary"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: listing-type
+    attributes:
+      label: Type
+      options:
+        - Business
+        - Community group
+        - Event
+        - Info page
+    validations:
+      required: true
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: What needs updating?
+      description: Be specific — e.g. "Friday hours now 7:00–21:00", "Phone changed to +61 3 5555 9999", "Description: add 'gluten-free options available'"
+      placeholder: |
+        - Hours: Friday now closes at 21:00 (was 19:00)
+        - Phone: new number +61 3 5555 9999
+        - Tags: add "gluten-free"
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: How do you know this is correct?
+      description: "Called them / visited / checked website / saw sign / I'm the owner"
+      placeholder: "Visited last Tuesday, saw new hours on door"
+    validations:
+      required: false
+
+  - type: input
+    id: contact-name
+    attributes:
+      label: Your name (optional)
+    validations:
+      required: false
+
+  - type: input
+    id: contact-email
+    attributes:
+      label: Your email (optional)
+    validations:
+      required: false

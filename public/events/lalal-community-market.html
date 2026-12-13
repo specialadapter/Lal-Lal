@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lalal Community Market — LalLal.com</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  
+  <link rel="canonical" href="https://lalal.com/events/lalal-community-market.html">
+  
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo" aria-label="LalLal.com home">
+        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+        <span class="logo-text">LalLal<span class="logo-dot">.</span>com</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/businesses.html">Businesses</a>
+        <a href="/groups.html">Groups</a>
+        <a href="/events.html">Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/events.html">{{type === 'businesses' ? 'Businesses' : type === 'groups' ? 'Groups' : type === 'events' ? 'Events' : 'Discover'}}</a></li>
+          <li aria-current="page">Lalal Community Market</li>
+        </ol>
+      </div>
+    </nav>
+
+    <article class="listing-detail">
+      <div class="container">
+        <header class="detail-header">
+          <span class="category-badge">market</span>
+          <h1>Lalal Community Market</h1>
+        </header>
+
+        <div class="detail-content">
+          <div class="detail-grid">
+  <div class="detail-main">
+    <p class="detail-description">Monthly market with local produce, crafts, plants, and food stalls. Live music, kids activities. Proceeds support the community hall.</p>
+
+    <dl class="detail-fields">
+      <dt>Date</dt>
+      <dd>Tuesday 10 February 2026 – Tuesday 10 February 2026</dd>
+    </dl>
+
+    
+    <dl class="detail-fields">
+      <dt>Time</dt>
+      <dd>09:00
+
+    <dl class="detail-fields">
+      <dt>Location</dt>
+      <dd>Lalal Hall, 5 Main St</dd>
+    </dl>
+
+    <dl class="detail-fields">
+      <dt>Cost</dt>
+      <dd>Free entry</dd>
+    </dl>
+
+    <dl class="detail-fields">
+      <dt>Booking required</dt>
+      <dd>No</dd>
+    </dl>
+
+    
+
+    
+    <dl class="detail-fields">
+      <dt>Recurs</dt>
+      <dd>monthly</dd>
+    </dl>
+    
+  </div>
+
+  <aside class="detail-sidebar">
+    
+    <div class="detail-tags">
+      <span class="tag">market</span><span class="tag">local-produce</span><span class="tag">crafts</span><span class="tag">family-friendly</span><span class="tag">live-music</span>
+    </div>
+    
+
+    
+    <p class="detail-verified">Last verified: 2026-01-12</p>
+    
+  </aside>
+</div>
+        </div>
+
+        <footer class="detail-footer">
+          <a href="/events.html" class="back-link">← Back to {{type === 'businesses' ? 'Businesses' : type === 'groups' ? 'Groups' : type === 'events' ? 'Events' : 'Discover'}}</a>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with care for the Lalal community. <a href="https://github.com/<your-username>/<repo-name>">View source on GitHub</a> · <a href="/LICENSE">MIT licensed</a></p>
+    </div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example Café — LalLal.com</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  
+  <link rel="canonical" href="https://lalal.com/example-caf/">
+  
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo" aria-label="LalLal.com home">
+        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+        <span class="logo-text">LalLal<span class="logo-dot">.</span>com</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/businesses.html">Businesses</a>
+        <a href="/groups.html">Groups</a>
+        <a href="/events.html">Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/businesses.html">{{type === 'businesses' ? 'Businesses' : type === 'groups' ? 'Groups' : type === 'events' ? 'Events' : 'Discover'}}</a></li>
+          <li aria-current="page">Example Café</li>
+        </ol>
+      </div>
+    </nav>
+
+    <article class="listing-detail">
+      <div class="container">
+        <header class="detail-header">
+          <span class="category-badge">cafe</span>
+          <h1>Example Café</h1>
+        </header>
+
+        <div class="detail-content">
+          <div class="detail-grid">
+  <div class="detail-main">
+    <p class="detail-description">A friendly local café serving great coffee and toasties. Outdoor seating, dog-friendly, wheelchair accessible.</p>
+
+    
+    <dl class="detail-fields">
+      <dt>Address</dt>
+      <dd><address>1 Main St, Lalal VIC 3352</address></dd>
+    </dl>
+    
+
+    
+    <dl class="detail-fields">
+      <dt>Phone</dt>
+      <dd><a href="tel:+61 3 5555 0001">+61 3 5555 0001</a></dd>
+    </dl>
+    
+
+    
+    <dl class="detail-fields">
+      <dt>Email</dt>
+      <dd><a href="mailto:hello@cafe.example">hello@cafe.example</a></dd>
+    </dl>
+    
+
+    
+    <dl class="detail-fields">
+      <dt>Website</dt>
+      <dd><a href="https://cafe.example" target="_blank" rel="noopener">https://cafe.example</a></dd>
+    </dl>
+    
+
+    
+    <dl class="detail-fields">
+      <dt>Opening hours</dt>
+      <dd>
+        <table class="hours-table">
+          <tr><th>Monday</th><td>7:00–15:00</td></tr><tr><th>Tuesday</th><td>7:00–15:00</td></tr><tr><th>Wednesday</th><td>closed</td></tr><tr><th>Thursday</th><td>7:00–15:00</td></tr><tr><th>Friday</th><td>7:00–19:00</td></tr><tr><th>Saturday</th><td>8:00–14:00</td></tr><tr><th>Sunday</th><td>closed</td></tr>
+        </table>
+      </dd>
+    </dl>
+    
+  </div>
+
+  <aside class="detail-sidebar">
+    
+    <div class="detail-tags">
+      <span class="tag">coffee</span><span class="tag">breakfast</span><span class="tag">takeaway</span><span class="tag">wheelchair-accessible</span><span class="tag">dog-friendly</span>
+    </div>
+    
+
+    
+    <p class="detail-verified">Last verified: 2026-01-15</p>
+    
+  </aside>
+</div>
+        </div>
+
+        <footer class="detail-footer">
+          <a href="/businesses.html" class="back-link">← Back to {{type === 'businesses' ? 'Businesses' : type === 'groups' ? 'Groups' : type === 'events' ? 'Events' : 'Discover'}}</a>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with care for the Lalal community. <a href="https://github.com/<your-username>/<repo-name>">View source on GitHub</a> · <a href="/LICENSE">MIT licensed</a></p>
+    </div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

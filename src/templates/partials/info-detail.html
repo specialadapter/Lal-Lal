@@ -1,0 +1,26 @@
+<div class="detail-grid">
+  <div class="detail-main">
+    <p class="detail-description">{{description}}</p>
+
+    {{#if location}}
+    <dl class="detail-fields">
+      <dt>Location</dt>
+      <dd>{{location}}</dd>
+    </dl>
+    {{/if}}
+
+    {{#if tags}}
+    <div class="detail-tags" style="margin-top: var(--space-4);">
+      {{tags}}
+    </div>
+    {{/if}}
+
+    {{#if lastVerified}}
+    <p class="detail-verified">{{lastVerified}}</p>
+    {{/if}}
+  </div>
+
+  <aside class="detail-sidebar">
+    <!-- Sidebar reserved for future use (related links, etc.) -->
+  </aside>
+</div>

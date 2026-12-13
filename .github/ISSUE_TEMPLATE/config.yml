@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Community discussion
+    url: https://github.com/<your-username>/<repo-name>/discussions
+    about: Ask questions, share ideas, connect with other locals
+  - name: 📧 Email Dale directly
+    url: mailto:dale@lalal.com
+    about: For private matters or if you prefer email

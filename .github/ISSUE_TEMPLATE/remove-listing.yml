@@ -1,0 +1,72 @@
+name: Remove a listing
+description: Mark a business closed, group disbanded, event cancelled, or info page outdated
+title: "[Remove] "
+labels: ["type:remove", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for flagging this. It helps keep the directory trustworthy.
+
+  - type: input
+    id: listing-name
+    attributes:
+      label: Exact name of the listing
+      placeholder: "Café Mary"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: listing-type
+    attributes:
+      label: Type
+      options:
+        - Business
+        - Community group
+        - Event
+        - Info page
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Permanently closed / disbanded
+        - Temporarily closed (renovations, seasonal)
+        - Event cancelled
+        - Duplicate listing
+        - Never existed / incorrect
+        - Information outdated (info pages)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you see/hear? When did it close? Any replacement?
+      placeholder: "Closed end of Dec 2025. Sign on door says 'Retired — thank you Lalal!'"
+    validations:
+      required: false
+
+  - type: input
+    id: source
+    attributes:
+      label: How do you know?
+      description: "Saw sign / told by owner / checked website / social media announcement"
+      placeholder: "Spoke to Mary at the market last week"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: keep-record
+    attributes:
+      label: Options
+      options:
+        - label: Keep in directory but mark as "Closed" (preserves history, shows in search with badge)
+          required: false
+        - label: Remove entirely from directory
+          required: false

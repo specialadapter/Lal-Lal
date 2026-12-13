@@ -1,0 +1,7 @@
+name: "Lal Lal SEO Audit"
+description: "Check schema, meta tags, headings, alt text, Core Web Vitals"
+version: "1.0.0"
+tools:
+  - execute
+  - read
+  - write

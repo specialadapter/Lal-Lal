@@ -1,0 +1,8 @@
+name: "Lal Lal Council Sync"
+description: "Fetch latest events, grants, STEP updates from Moorabool Shire"
+version: "1.0.0"
+tools:
+  - execute
+  - read
+  - write
+  - browse

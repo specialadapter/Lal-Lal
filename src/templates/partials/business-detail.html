@@ -1,0 +1,56 @@
+<div class="detail-grid">
+  <div class="detail-main">
+    <p class="detail-description">{{description}}</p>
+
+    {{#if address}}
+    <dl class="detail-fields">
+      <dt>Address</dt>
+      <dd><address>{{address}}</address></dd>
+    </dl>
+    {{/if}}
+
+    {{#if phone}}
+    <dl class="detail-fields">
+      <dt>Phone</dt>
+      <dd><a href="tel:{{phone}}">{{phone}}</a></dd>
+    </dl>
+    {{/if}}
+
+    {{#if email}}
+    <dl class="detail-fields">
+      <dt>Email</dt>
+      <dd><a href="mailto:{{email}}">{{email}}</a></dd>
+    </dl>
+    {{/if}}
+
+    {{#if website}}
+    <dl class="detail-fields">
+      <dt>Website</dt>
+      <dd><a href="{{website}}" target="_blank" rel="noopener">{{website}}</a></dd>
+    </dl>
+    {{/if}}
+
+    {{#if hours}}
+    <dl class="detail-fields">
+      <dt>Opening hours</dt>
+      <dd>
+        <table class="hours-table">
+          {{hours}}
+        </table>
+      </dd>
+    </dl>
+    {{/if}}
+  </div>
+
+  <aside class="detail-sidebar">
+    {{#if tags}}
+    <div class="detail-tags">
+      {{tags}}
+    </div>
+    {{/if}}
+
+    {{#if lastVerified}}
+    <p class="detail-verified">{{lastVerified}}</p>
+    {{/if}}
+  </aside>
+</div>

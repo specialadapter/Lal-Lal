@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Businesses & Services — LalLal.com</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo" aria-label="LalLal.com home">
+        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+        <span class="logo-text">LalLal<span class="logo-dot">.</span>com</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/businesses.html">Businesses</a>
+        <a href="/groups.html">Groups</a>
+        <a href="/events.html">Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-content">
+    <header class="page-header">
+      <div class="container">
+        <h1>Businesses & Services</h1>
+        <p class="page-description">1 {{type === 'businesses' ? 'businesses & services' : type === 'groups' ? 'community groups' : 'upcoming events'}} in and around Lalal, Victoria</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="card-grid" role="list">
+        <article class="card" role="listitem">
+  <div class="card-content">
+    <span class="card-category">cafe</span>
+    <h2 class="card-title">Example Café</h2>
+    <p class="card-description">A friendly local café serving great coffee and toasties. Outdoor seating, dog-friendly, wheelchair accessible.…</p>
+    <a href="/example-caf/" class="card-link">View details →</a>
+  </div>
+  <span class="card-type-badge">{{type === 'businesses' ? 'Business' : type === 'groups' ? 'Group' : type === 'events' ? 'Event' : 'Info'}}</span>
+</article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with care for the Lalal community. <a href="https://github.com/<your-username>/<repo-name>">View source on GitHub</a> · <a href="/LICENSE">MIT licensed</a></p>
+    </div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

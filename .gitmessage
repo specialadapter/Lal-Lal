@@ -1,0 +1,17 @@
+# <type>(<scope>): <subject>
+#
+# Types: feat, fix, docs, style, refactor, test, chore, perf
+# Scopes: content, build, design, sw, deploy, deps
+#
+# Subject: imperative, lowercase, no period, max 50 chars
+#
+# Body: explain WHY and WHAT (not how), wrap at 72 chars
+#
+# Footer: Fixes #123, Closes #456, Breaking Change: ...
+#
+# Examples:
+# feat(content): add fencing business listing
+# fix(build): handle accented characters in slugs
+# docs(design): update color contrast table
+# refactor(build): simplify vanity URL logic
+# chore(deps): update zod to v3.23

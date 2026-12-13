@@ -1,0 +1,9 @@
+<article class="card" role="listitem">
+  <div class="card-content">
+    <span class="card-category">{{category}}</span>
+    <h2 class="card-title">{{name}}</h2>
+    <p class="card-description">{{description}}</p>
+    <a href="{{url}}" class="card-link">View details →</a>
+  </div>
+  <span class="card-type-badge">{{type === 'businesses' ? 'Business' : type === 'groups' ? 'Group' : type === 'events' ? 'Event' : 'Info'}}</span>
+</article>

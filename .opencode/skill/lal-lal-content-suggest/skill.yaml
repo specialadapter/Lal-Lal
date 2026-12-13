@@ -1,0 +1,7 @@
+name: "Lal Lal Content Suggestions"
+description: "Analyse search queries, suggest missing businesses/events"
+version: "1.0.0"
+tools:
+  - execute
+  - read
+  - write

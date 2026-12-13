@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <!-- Basalt column texture -->
+    <pattern id="basalt-texture" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#2D2D2D"/>
+      <path d="M0,60 L60,0 M-10,50 L50,-10 M10,70 L70,10" stroke="#1A1A1A" stroke-width="1" fill="none"/>
+      <path d="M30,0 L30,60 M0,30 L60,30" stroke="#1A1A1A" stroke-width="0.5" fill="none" opacity="0.3"/>
+    </pattern>
+    <pattern id="basalt-texture-lit" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#3D3D3D"/>
+      <path d="M0,60 L60,0 M-10,50 L50,-10 M10,70 L70,10" stroke="#2D2D2D" stroke-width="1" fill="none"/>
+    </pattern>
+    <!-- Water gradient -->
+    <linearGradient id="water-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A90D9" stop-opacity="0.7"/>
+      <stop offset="30%" stop-color="#3D7ABD" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#2D5A8D" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#1A3D5D" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="water-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5AB0E8" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#3D7ABD" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#2D5A8D" stop-opacity="0.1"/>
+    </linearGradient>
+    <!-- Moss/lichen gradient -->
+    <radialGradient id="moss-gradient" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#4A6B3D"/>
+      <stop offset="100%" stop-color="#2D4A2D"/>
+    </radialGradient>
+    <!-- Sky -->
+    <linearGradient id="sky-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8D8E8"/>
+      <stop offset="50%" stop-color="#E0E8F0"/>
+      <stop offset="100%" stop-color="#F0F4F8"/>
+    </linearGradient>
+    <!-- Bush gradient -->
+    <linearGradient id="bush-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D4A3E"/>
+      <stop offset="50%" stop-color="#1F3A2E"/>
+      <stop offset="100%" stop-color="#1A2D22"/>
+    </linearGradient>
+    <filter id="water-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <filter id="mist-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1A1A1A" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#sky-gradient)"/>
+
+  <!-- Distant hills -->
+  <path d="M-100,380 Q150,320 300,360 Q450,280 600,340 Q750,260 900,330 L900,600 L-100,600 Z" fill="#A8C4D0" opacity="0.5"/>
+  <path d="M-100,420 Q200,360 350,400 Q500,320 650,380 Q800,300 900,360 L900,600 L-100,600 Z" fill="#8DB8D0" opacity="0.4"/>
+
+  <!-- Left cliff face (basalt columns) -->
+  <g filter="url(#soft-shadow)">
+    <path d="M50,600 L80,180 Q85,160 100,160 L220,160 Q235,160 240,180 L270,600 Z" fill="url(#basalt-texture)"/>
+    <!-- Column divisions -->
+    <g stroke="#1A1A1A" stroke-width="1.5" opacity="0.4">
+      <path d="M100,160 L105,600"/>
+      <path d="M130,160 L135,600"/>
+      <path d="M160,160 L165,600"/>
+      <path d="M190,160 L195,600"/>
+    </g>
+    <!-- Moss on ledges -->
+    <g fill="url(#moss-gradient)">
+      <ellipse cx="110" cy="200" rx="25" ry="8"/>
+      <ellipse cx="160" cy="280" rx="30" ry="10"/>
+      <ellipse cx="130" cy="360" rx="20" ry="8"/>
+      <ellipse cx="180" cy="420" rx="28" ry="10"/>
+      <ellipse cx="90" cy="480" rx="22" ry="8"/>
+    </g>
+  </g>
+
+  <!-- Right cliff face -->
+  <g filter="url(#soft-shadow)">
+    <path d="M530,600 L560,160 Q575,140 590,140 L710,140 Q725,140 730,160 L760,600 Z" fill="url(#basalt-texture-lit)"/>
+    <g stroke="#1A1A1A" stroke-width="1.5" opacity="0.4">
+      <path d="M590,140 L595,600"/>
+      <path d="M620,140 L625,600"/>
+      <path d="M650,140 L655,600"/>
+      <path d="M680,140 L685,600"/>
+    </g>
+    <g fill="url(#moss-gradient)">
+      <ellipse cx="610" cy="190" rx="25" ry="8"/>
+      <ellipse cx="650" cy="270" rx="30" ry="10"/>
+      <ellipse cx="630" cy="350" rx="20" ry="8"/>
+      <ellipse cx="680" cy="430" rx="28" ry="10"/>
+      <ellipse cx="720" cy="490" rx="22" ry="8"/>
+    </g>
+  </g>
+
+  <!-- Waterfall - main cascade -->
+  <g filter="url(#water-blur)">
+    <!-- Upper falls -->
+    <path d="M240,160 Q260,160 270,200 Q280,240 275,280 Q270,320 260,360 L240,360 Q230,320 240,280 Q250,240 255,200 Q260,160 240,160 Z" fill="url(#water-gradient)" opacity="0.85"/>
+    <path d="M240,160 Q260,160 270,200 Q280,240 275,280 Q270,320 260,360 L240,360 Q230,320 240,280 Q250,240 255,200 Q260,160 240,160 Z" fill="url(#water-surface)" opacity="0.6"/>
+
+    <!-- Lower falls -->
+    <path d="M240,360 Q260,360 275,390 Q290,420 290,460 Q285,500 270,530 Q255,560 240,580 L220,580 Q205,560 190,530 Q175,500 170,460 Q165,420 180,390 Q195,360 220,360 Z" fill="url(#water-gradient)" opacity="0.8"/>
+    <path d="M240,360 Q260,360 275,390 Q290,420 290,460 Q285,500 270,530 Q255,560 240,580 L220,580 Q205,560 190,530 Q175,500 170,460 Q165,420 180,390 Q195,360 220,360 Z" fill="url(#water-surface)" opacity="0.5"/>
+
+    <!-- Mist at base -->
+    <ellipse cx="230" cy="570" rx="60" ry="25" fill="#FFFFFF" opacity="0.3" filter="url(#mist-blur)"/>
+    <ellipse cx="230" cy="350" rx="40" ry="20" fill="#FFFFFF" opacity="0.2" filter="url(#mist-blur)"/>
+  </g>
+
+  <!-- Water pool at base -->
+  <g>
+    <ellipse cx="400" cy="560" rx="220" ry="40" fill="url(#water-gradient)" opacity="0.7"/>
+    <ellipse cx="400" cy="555" rx="210" ry="30" fill="url(#water-surface)" opacity="0.5"/>
+    <!-- Reflections -->
+    <ellipse cx="350" cy="550" rx="80" ry="15" fill="#FFFFFF" opacity="0.1"/>
+    <ellipse cx="450" cy="555" rx="60" ry="12" fill="#FFFFFF" opacity="0.08"/>
+  </g>
+
+  <!-- Downstream creek -->
+  <path d="M380,560 Q350,580 320,600 L360,600 Q390,580 420,560 Z" fill="url(#water-gradient)" opacity="0.6"/>
+  <path d="M380,560 Q350,580 320,600 L360,600 Q390,580 420,560 Z" fill="url(#water-surface)" opacity="0.3"/>
+
+  <!-- Foreground rocks -->
+  <g fill="#2D2D2D">
+    <path d="M100,540 Q120,520 150,530 Q170,540 160,560 Q140,580 100,570 Z"/>
+    <path d="M650,530 Q680,510 720,520 Q740,535 730,555 Q700,570 650,550 Z"/>
+    <path d="M300,550 Q320,530 350,540 Q370,550 360,570 Q330,590 300,560 Z"/>
+    <path d="M500,555 Q520,535 550,545 Q570,555 560,575 Q530,590 500,565 Z"/>
+  </g>
+
+  <!-- Moss on foreground rocks -->
+  <g fill="url(#moss-gradient)" opacity="0.7">
+    <ellipse cx="120" cy="535" rx="18" ry="6"/>
+    <ellipse cx="680" cy="525" rx="20" ry="7"/>
+    <ellipse cx="320" cy="540" rx="15" ry="5"/>
+    <ellipse cx="520" cy="550" rx="18" ry="6"/>
+  </g>
+
+  <!-- Ferns and bush foreground -->
+  <g fill="#1F3A2E" opacity="0.6">
+    <path d="M30,550 Q35,510 40,540 Q45,510 50,550"/>
+    <path d="M770,540 Q775,500 780,530 Q785,500 790,540"/>
+    <path d="M150,570 Q155,540 160,560 Q165,540 170,570"/>
+  </g>
+
+  <!-- Grass tufts on cliff tops -->
+  <g fill="#2D4A3E" opacity="0.5">
+    <path d="M90,160 Q95,140 100,160 Q105,140 110,160"/>
+    <path d="M230,160 Q235,140 240,160 Q245,140 250,160"/>
+    <path d="M580,140 Q585,120 590,140 Q595,120 600,140"/>
+    <path d="M720,140 Q725,120 730,140 Q735,120 740,140"/>
+  </g>
+
+  <!-- Viewing platform (subtle) -->
+  <g fill="#3D251A" opacity="0.7">
+    <rect x="60" y="200" width="20" height="4" rx="1"/>
+    <rect x="60" y="280" width="20" height="4" rx="1"/>
+    <rect x="60" y="360" width="20" height="4" rx="1"/>
+  </g>
+
+  <!-- Wadawurrung marker -->
+  <circle cx="750" cy="550" r="30" fill="none" stroke="#B8945C" stroke-width="1.5" opacity="0.4"/>
+  <text x="750" y="555" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#B8945C" opacity="0.5">🪶</text>
+  <text x="400" y="590" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#2D4A3E" opacity="0.6" font-style="italic">Poodlerer — Dashing of Waters</text>
+</svg>

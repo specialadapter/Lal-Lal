@@ -1,0 +1,58 @@
+<div class="detail-grid">
+  <div class="detail-main">
+    <p class="detail-description">{{description}}</p>
+
+    <dl class="detail-fields">
+      <dt>Date</dt>
+      <dd>{{date}}</dd>
+    </dl>
+
+    {{#if startTime}}
+    <dl class="detail-fields">
+      <dt>Time</dt>
+      <dd>{{startTime}}{{#if endTime}} – {{endTime}}{{/if}}</dd>
+    </dl>
+    {{/if}}
+
+    <dl class="detail-fields">
+      <dt>Location</dt>
+      <dd>{{location}}</dd>
+    </dl>
+
+    <dl class="detail-fields">
+      <dt>Cost</dt>
+      <dd>{{cost}}</dd>
+    </dl>
+
+    <dl class="detail-fields">
+      <dt>Booking required</dt>
+      <dd>{{bookingRequired}}</dd>
+    </dl>
+
+    {{#if bookingUrl}}
+    <dl class="detail-fields">
+      <dt>Book here</dt>
+      <dd><a href="{{bookingUrl}}" target="_blank" rel="noopener">{{bookingUrl}}</a></dd>
+    </dl>
+    {{/if}}
+
+    {{#if recurring}}
+    <dl class="detail-fields">
+      <dt>Recurs</dt>
+      <dd>{{recurring}}</dd>
+    </dl>
+    {{/if}}
+  </div>
+
+  <aside class="detail-sidebar">
+    {{#if tags}}
+    <div class="detail-tags">
+      {{tags}}
+    </div>
+    {{/if}}
+
+    {{#if lastVerified}}
+    <p class="detail-verified">{{lastVerified}}</p>
+    {{/if}}
+  </aside>
+</div>
