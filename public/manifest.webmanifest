@@ -1,7 +1,7 @@
 {
-  "name": "LalLal.com — Community Directory",
-  "short_name": "LalLal",
-  "description": "Businesses, groups, events, and local history in Lalal, Victoria",
+  "name": "Lal Lal — Community Directory",
+  "short_name": "Lal Lal",
+  "description": "Businesses, groups, events, and local history in Lal Lal, Victoria",
   "start_url": "/Lal-Lal/",
   "display": "standalone",
   "background_color": "#fafafa",

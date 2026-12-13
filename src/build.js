@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// LalLal.com static site generator
+// Lal Lal static site generator
 // Reads Markdown from content/ → validates → renders HTML + sitemap
 
 import fs from 'fs';
@@ -201,7 +201,7 @@ function getBusinessOutputPath(slug) {
 // ─── Main Build ─────────────────────────────────────────────────────────────
 
 async function build() {
-  console.log('🔨 Building LalLal.com...');
+  console.log('🔨 Building Lal Lal...');
 
   const { errors, allItems } = validateAll();
 
@@ -271,7 +271,7 @@ async function build() {
   })).join('');
 
   writeFile(path.join(PUBLIC_DIR, 'index.html'), renderTemplate('index', {
-    title: 'LalLal.com — Community Directory for Lalal, Victoria',
+    title: 'Lal Lal — Community Directory for Lal Lal, Victoria',
     featuredBusinesses,
     featuredGroups,
     featuredEvents,
@@ -306,7 +306,7 @@ async function build() {
     }).join('');
 
     writeFile(path.join(PUBLIC_DIR, `${type}.html`), renderTemplate('directory', {
-      title: `${title} — LalLal.com`,
+      title: `${title} — Lal Lal`,
       pageTitle: title,
       cards,
       type,
@@ -335,14 +335,14 @@ async function build() {
 
     const { dir, file, url, isVanity } = getBusinessOutputPath(item.slug);
     writeFile(path.join(dir, file), renderTemplate('detail', {
-      title: `${v.name} — LalLal.com`,
+      title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
       category: v.category,
       detailHtml,
       type: 'businesses',
       backUrl: '/businesses.html',
       backText: 'Businesses',
-      canonicalUrl: `https://lalal.com${url}`,
+      canonicalUrl: `https://lallal.com${url}`,
       isVanity,
       basePath: BASE_PATH,
     }));
@@ -366,14 +366,14 @@ async function build() {
 
     const groupUrl = `${BASE_PATH}/groups/${item.slug}.html`;
     writeFile(path.join(PUBLIC_DIR, 'groups', `${item.slug}.html`), renderTemplate('detail', {
-      title: `${v.name} — LalLal.com`,
+      title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
       category: v.category,
       detailHtml,
       type: 'groups',
       backUrl: '/groups.html',
       backText: 'Groups',
-      canonicalUrl: `https://lalal.com${groupUrl}`,
+      canonicalUrl: `https://lallal.com${groupUrl}`,
       isVanity: false,
       basePath: BASE_PATH,
     }));
@@ -401,14 +401,14 @@ async function build() {
 
     const eventUrl = `${BASE_PATH}/events/${item.slug}.html`;
     writeFile(path.join(PUBLIC_DIR, 'events', `${item.slug}.html`), renderTemplate('detail', {
-      title: `${v.name} — LalLal.com`,
+      title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
       category: v.category,
       detailHtml,
       type: 'events',
       backUrl: '/events.html',
       backText: 'Events',
-      canonicalUrl: `https://lalal.com${eventUrl}`,
+      canonicalUrl: `https://lallal.com${eventUrl}`,
       isVanity: false,
       basePath: BASE_PATH,
     }));
@@ -427,21 +427,21 @@ async function build() {
 
     const infoUrl = `${BASE_PATH}/${item.slug}/`;
     writeFile(path.join(PUBLIC_DIR, item.slug, 'index.html'), renderTemplate('detail', {
-      title: `${v.name} — LalLal.com`,
+      title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
       category: v.category,
       detailHtml,
       type: 'info',
       backUrl: '/',
       backText: 'Discover',
-      canonicalUrl: `https://lalal.com${infoUrl}`,
+      canonicalUrl: `https://lallal.com${infoUrl}`,
       isVanity: true,
       basePath: BASE_PATH,
     }));
   }
 
   // ─── Sitemap ───────────────────────────────────────────────────────────
-  const baseUrl = 'https://lalal.com';
+  const baseUrl = 'https://lallal.com';
   const urls = [
     BASE_PATH + '/',
     BASE_PATH + '/businesses.html',
@@ -449,7 +449,7 @@ async function build() {
     BASE_PATH + '/events.html',
     ...businesses.map(b => {
       const { url } = getBusinessOutputPath(b.slug);
-      return url.replace(/^\//, '').replace(/\/$/, '/');
+      return url.replace(/\/$/, '/');
     }),
     ...groups.map(g => BASE_PATH + '/groups/' + g.slug + '.html'),
     ...events.map(e => BASE_PATH + '/events/' + e.slug + '.html'),
@@ -465,14 +465,14 @@ ${urls}
   writeFile(path.join(PUBLIC_DIR, 'robots.txt'), `User-agent: *
 Allow: /
 
-Sitemap: https://lalal.com${BASE_PATH}/sitemap.xml
+Sitemap: https://lallal.com${BASE_PATH}/sitemap.xml
 `);
 
   // ─── PWA manifest ──────────────────────────────────────────────────────
   writeFile(path.join(PUBLIC_DIR, 'manifest.webmanifest'), JSON.stringify({
-    name: 'LalLal.com — Community Directory',
-    short_name: 'LalLal',
-    description: 'Businesses, groups, events, and local history in Lalal, Victoria',
+    name: 'Lal Lal — Community Directory',
+    short_name: 'Lal Lal',
+    description: 'Businesses, groups, events, and local history in Lal Lal, Victoria',
     start_url: BASE_PATH + '/',
     display: 'standalone',
     background_color: '#fafafa',
@@ -484,7 +484,7 @@ Sitemap: https://lalal.com${BASE_PATH}/sitemap.xml
   }, null, 2));
 
   // ─── CNAME ─────────────────────────────────────────────────────────────
-  writeFile(path.join(PUBLIC_DIR, 'CNAME'), 'lalal.com');
+  writeFile(path.join(PUBLIC_DIR, 'CNAME'), 'lallal.com');
 
   // ─── Copy CSS to public ────────────────────────────────────────────────
   fs.copyFileSync(path.join(SRC_DIR, 'styles.css'), path.join(PUBLIC_DIR, 'styles.css'));

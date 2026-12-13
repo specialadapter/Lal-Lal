@@ -1,5 +1,5 @@
 {
-  "name": "lalal-com",
+  "name": "lallal-com",
   "version": "0.1.0",
   "description": "Community directory for Lalal, Victoria — businesses, groups, events, and local history",
   "type": "module",
@@ -13,7 +13,7 @@
     "new:info": "node scripts/new-listing.js info"
   },
   "keywords": ["static-site", "community", "directory", "victoria", "lalal"],
-  "author": "Dale <dale@lalal.com>",
+  "author": "Dale <dale@lallal.com>",
   "license": "MIT",
   "devDependencies": {
     "zod": "^3.22.4",

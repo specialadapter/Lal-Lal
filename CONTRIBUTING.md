@@ -1,4 +1,4 @@
-# Contributing to LalLal.com
+# Contributing to Lal Lal
 
 > For community members: **you don't need this file.** Just [open an issue](https://github.com/<your-username>/<repo-name>/issues/new/choose) using our templates — no Git or Markdown knowledge required.
 
@@ -173,7 +173,7 @@ last_verified: "2026-01-15"
 
 Push to `main` → GitHub Actions builds → deploys to GitHub Pages automatically.
 
-Custom domain `lalal.com` configured in repository settings.
+Custom domain `lallal.com` configured in repository settings.
 
 ---
 

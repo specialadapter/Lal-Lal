@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// LalLal.com — interactive CLI to create new listings
+// Lal Lal — interactive CLI to create new listings
 // Usage: npm run new:business | new:group | new:event | new:info
 
 import fs from 'fs';

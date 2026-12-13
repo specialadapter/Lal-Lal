@@ -1,4 +1,4 @@
-# LalLal.com — Consolidated Build Plan
+# Lal Lal — Consolidated Build Plan
 
 **Status:** Ready to implement  
 **Total files:** 41  
@@ -16,17 +16,17 @@ Community directory for **Lalal, Victoria** — businesses, groups, events + eve
 
 | Content Type | Source | Output | Live URL |
 |--------------|--------|--------|----------|
-| Homepage | `src/templates/index.html` | `public/index.html` | `lalal.com/` |
-| Businesses listing | `src/templates/directory.html` | `public/businesses.html` | `lalal.com/businesses.html` |
-| Groups listing | `src/templates/directory.html` | `public/groups.html` | `lalal.com/groups.html` |
-| Events listing | `src/templates/directory.html` | `public/events.html` | `lalal.com/events.html` |
-| **Business (vanity)** | `content/businesses/*.md` | `public/<slug>/index.html` | `lalal.com/<slug>/` |
-| Business (reserved) | `content/businesses/*.md` | `public/businesses/<slug>.html` | `lalal.com/businesses/<slug>.html` |
-| Group | `content/groups/*.md` | `public/groups/<slug>.html` | `lalal.com/groups/<slug>.html` |
-| Event | `content/events/*.md` | `public/events/<slug>.html` | `lalal.com/events/<slug>.html` |
-| **Info page (vanity)** | `content/info/*.md` | `public/<slug>/index.html` | `lalal.com/<slug>/` |
-| Sitemap | Generated | `public/sitemap.xml` | `lalal.com/sitemap.xml` |
-| Service Worker | `src/sw.js` + Workbox | `public/sw.js` | `lalal.com/sw.js` |
+| Homepage | `src/templates/index.html` | `public/index.html` | `lallal.com/` |
+| Businesses listing | `src/templates/directory.html` | `public/businesses.html` | `lallal.com/businesses.html` |
+| Groups listing | `src/templates/directory.html` | `public/groups.html` | `lallal.com/groups.html` |
+| Events listing | `src/templates/directory.html` | `public/events.html` | `lallal.com/events.html` |
+| **Business (vanity)** | `content/businesses/*.md` | `public/<slug>/index.html` | `lallal.com/<slug>/` |
+| Business (reserved) | `content/businesses/*.md` | `public/businesses/<slug>.html` | `lallal.com/businesses/<slug>.html` |
+| Group | `content/groups/*.md` | `public/groups/<slug>.html` | `lallal.com/groups/<slug>.html` |
+| Event | `content/events/*.md` | `public/events/<slug>.html` | `lallal.com/events/<slug>.html` |
+| **Info page (vanity)** | `content/info/*.md` | `public/<slug>/index.html` | `lallal.com/<slug>/` |
+| Sitemap | Generated | `public/sitemap.xml` | `lallal.com/sitemap.xml` |
+| Service Worker | `src/sw.js` + Workbox | `public/sw.js` | `lallal.com/sw.js` |
 
 **Reserved slugs (fallback to `/businesses/`):** `businesses`, `groups`, `events`, `search`, `api`, `admin`, `assets`, `static`, `images`, `css`, `js`, `fonts`, `favicon.ico`, `manifest.webmanifest`, `sw.js`, `search-index.json`, `sitemap.xml`, `robots.txt`, `CNAME`, `404.html`, `index.html`, `falls`, `railway`, `mining`, `reservoir`.
 
@@ -242,13 +242,13 @@ git config commit.template .gitmessage
 # 5. Push to GitHub
 git init
 git add .
-git commit -m "feat: initial LalLal.com directory with info pages, design system, AI guides"
+git commit -m "feat: initial Lal Lal directory with info pages, design system, AI guides"
 git branch -M main
 git remote add origin https://github.com/<your-username>/<repo-name>.git
 git push -u origin main
 
 # 6. Enable GitHub Pages (Settings → Pages → Source: GitHub Actions)
-# 7. Configure DNS (A records + CNAME for lalal.com, lalal.com.au redirect)
+# 7. Configure DNS (A records + CNAME for lallal.com, lallal.com.au redirect)
 # 8. Verify live
 ```
 

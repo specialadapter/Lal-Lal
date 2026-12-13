@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lalal.com/Lal-Lal/sitemap.xml
+Sitemap: https://lallal.com/Lal-Lal/sitemap.xml

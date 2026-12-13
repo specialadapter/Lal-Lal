@@ -1,4 +1,4 @@
-# Changelog — LalLal.com
+# Changelog — Lal Lal
 
 > All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/)
 

@@ -1,6 +1,6 @@
-# Design System — LalLal.com
+# Design System — Lal Lal
 
-> This document records visual design decisions for LalLal.com. It exists so that (a) future me remembers why I chose this green, (b) any contributor can match the existing style, and (c) the site stays visually consistent as it grows. Written in plain English — no design tool required.
+> This document records visual design decisions for Lal Lal. It exists so that (a) future me remembers why I chose this green, (b) any contributor can match the existing style, and (c) the site stays visually consistent as it grows. Written in plain English — no design tool required.
 
 ---
 
