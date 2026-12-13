@@ -291,132 +291,60 @@ p { margin: 0 0 var(--space-3); }
 .btn-block { width: 100%; }
 
 /* ============================================================
-   HERO — Left-aligned, search-forward, category cards
+   HERO — Full-screen, minimal, elegant (Microsoft AI inspired)
    ============================================================ */
 .hero {
   position: relative;
-  padding: var(--space-8) 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
   background: var(--color-white);
   border-bottom: 1px solid var(--color-neutral-100);
+  padding: calc(var(--header-height) + var(--space-6)) 0 var(--space-8);
 }
-.hero .container { display: grid; gap: var(--space-6); align-items: start; }
-@media (min-width: 900px) {
-  .hero .container { grid-template-columns: 1fr 420px; }
-}
-.hero-content { max-width: 560px; }
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-brand-100);
-  border: 1px solid var(--color-brand-300);
-  border-radius: var(--radius-full);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-brand-700);
-  margin-bottom: var(--space-4);
-}
-.hero h1 { margin-bottom: var(--space-4); line-height: 1.15; }
-.hero .lead { margin-bottom: var(--space-6); }
+.hero .container { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-content { max-width: 800px; width: 100%; }
 
-/* Search form — MeetingHive style */
-.hero-search { background: var(--color-white); }
-.search-form {
-  display: flex;
-  gap: var(--space-2);
-  background: var(--color-neutral-50);
-  border: 1px solid var(--color-neutral-100);
-  border-radius: var(--radius-full);
-  padding: var(--space-2);
-  box-shadow: var(--shadow-sm);
-}
-.search-form:focus-within { border-color: var(--color-brand-300); box-shadow: var(--shadow-md); }
-.search-input-wrapper { flex: 1; position: relative; }
-.search-input {
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: none;
-  border-radius: var(--radius-full);
-  font: inherit;
-  font-size: 1rem;
-  background: transparent;
-  color: var(--color-neutral-900);
-}
-.search-input::placeholder { color: var(--color-neutral-500); }
-.search-input:focus { outline: none; }
-.search-category {
-  padding: 0 var(--space-4);
-  border: none;
-  border-radius: var(--radius-full);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--color-neutral-700);
-  background: var(--color-white);
-  cursor: pointer;
-  min-width: 160px;
-}
-.search-submit {
-  background: var(--color-brand-500);
-  color: var(--color-white);
-  border: none;
-  border-radius: var(--radius-full);
-  padding: var(--space-3) var(--space-5);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-.search-submit:hover { background: var(--color-brand-700); }
-
-/* Hero category cards — Icon + label */
-.hero-categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-}
-@media (min-width: 560px) { .hero-categories { grid-template-columns: repeat(4, 1fr); } }
-.hero-category {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-3);
-  background: var(--color-neutral-50);
-  border: 1px solid var(--color-neutral-100);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  text-decoration: none;
-  transition: all var(--transition-normal);
-}
-.hero-category:hover {
-  border-color: var(--color-brand-300);
-  background: var(--color-white);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  text-decoration: none;
-}
-.hero-category-icon {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-brand-100);
-  border-radius: var(--radius-md);
-  color: var(--color-brand-700);
-  font-size: 1.5rem;
-}
-.hero-category-label {
+/* Title — Split across two lines for elegance */
+.hero-title-line {
+  display: block;
   font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   color: var(--color-neutral-900);
 }
-.hero-category:hover .hero-category-label { color: var(--color-brand-700); }
+.hero-title-line:first-child { font-size: clamp(3rem, 7vw, 5.5rem); }
+.hero-title-line:last-child { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-top: -0.1em; }
+@media (prefers-color-scheme: dark) {
+  .hero-title-line { color: var(--color-neutral-900); }
+}
+
+/* Subtitle — Meaningful, restrained */
+.hero-subtitle {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.7;
+  color: var(--color-neutral-600);
+  max-width: 65ch;
+  margin: var(--space-5) auto var(--space-8);
+  font-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  .hero-subtitle { color: var(--color-neutral-500); }
+}
+
+/* CTA — Single primary action */
+.hero-cta { display: flex; justify-content: center; }
+.hero-cta .btn-primary {
+  padding: var(--space-4) var(--space-8);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+.hero-cta .btn-primary:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
 
 /* ============================================================
    SECTION HEADER

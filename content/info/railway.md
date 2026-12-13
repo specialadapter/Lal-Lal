@@ -7,6 +7,7 @@ location: "Station Street, Lal Lal VIC 3352"
 tags: ["railway", "heritage", "geelong-ballarat-line", "victorian-railways", "station-building"]
 last_verified: "2026-01-15"
 image: "https://images.unsplash.com/photo-1543776304-656c45d8c303?w=800&h=500&fit=crop"
+slug: "railway"
 ---
 ## Line Context
 

@@ -37,65 +37,17 @@
   </header>
 
   <main id="main" class="main-content">
-    <!-- Hero — Left-aligned, search-forward -->
+    <!-- Hero — Full-screen, minimal, elegant -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero-content">
-          <span class="hero-badge">Community directory for Lalal, Victoria</span>
-          <h1 id="hero-title">What's here. What's on.</h1>
-          <p class="lead">Discover local businesses, community groups, upcoming events, and the stories that make Lalal home.</p>
-
-          <div class="hero-search" role="search" aria-label="Search directory">
-            <form class="search-form" action="{{basePath}}/search.html" method="get">
-              <div class="search-input-wrapper">
-                <input type="search" name="q" class="search-input" placeholder="Search businesses, groups, events..." aria-label="Search directory">
-              </div>
-              <select name="category" class="search-category" aria-label="Filter by category">
-                <option value="">All Categories</option>
-                <option value="businesses">Businesses</option>
-                <option value="groups">Groups</option>
-                <option value="events">Events</option>
-                <option value="info">Local History</option>
-              </select>
-              <button type="submit" class="search-submit" aria-label="Search">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              </button>
-            </form>
-          </div>
-
-          <div class="hero-categories" aria-label="Popular categories">
-            <a href="{{basePath}}/businesses.html?category=cafe" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">☕</span>
-              <span class="hero-category-label">Cafés</span>
-            </a>
-            <a href="{{basePath}}/businesses.html?category=accommodation" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">🏨</span>
-              <span class="hero-category-label">Stay</span>
-            </a>
-            <a href="{{basePath}}/groups.html?category=community" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">👥</span>
-              <span class="hero-category-label">Community</span>
-            </a>
-            <a href="{{basePath}}/events.html?category=market" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">🛍️</span>
-              <span class="hero-category-label">Markets</span>
-            </a>
-            <a href="{{basePath}}/events.html?category=workshop" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">🎨</span>
-              <span class="hero-category-label">Workshops</span>
-            </a>
-            <a href="{{basePath}}/groups.html?category=sport" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">⚽</span>
-              <span class="hero-category-label">Sport</span>
-            </a>
-            <a href="{{basePath}}/businesses.html?category=health" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">🏥</span>
-              <span class="hero-category-label">Health</span>
-            </a>
-            <a href="{{basePath}}/info/falls/" class="hero-category">
-              <span class="hero-category-icon" aria-hidden="true">🏞️</span>
-              <span class="hero-category-label">Falls</span>
-            </a>
+          <h1 id="hero-title">
+            <span class="hero-title-line">Lal Lal</span>
+            <span class="hero-title-line">Uncovered</span>
+          </h1>
+          <p class="hero-subtitle">Discover local businesses, community groups, upcoming events, and the stories that make this place home.</p>
+          <div class="hero-cta">
+            <a href="{{basePath}}/businesses.html" class="btn btn-primary btn-lg" aria-label="Find local businesses">Find local businesses</a>
           </div>
         </div>
       </div>
