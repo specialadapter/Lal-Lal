@@ -231,12 +231,62 @@ tr:last-child { border-bottom: none; }
   width: 40px; height: 40px;
   border: 3px solid var(--color-brand-500);
   border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify_content: center;
   font-family: var(--font-heading);
   font-size: 1.25rem; font-weight: 800;
   color: var(--color-brand-500);
   background: var(--color-white);
   margin: 0 auto var(--space-4);
+}
+```
+
+### Hero (Full-Screen, Minimal)
+
+```css
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-height) + var(--space-6)) 0 var(--space-8);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-neutral-100);
+}
+.hero .container { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-content { max-width: 800px; width: 100%; }
+
+/* Title — Split across two lines for elegance */
+.hero-title-line {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-neutral-900);
+}
+.hero-title-line:first-child { font-size: clamp(3rem, 7vw, 5.5rem); }
+.hero-title-line:last-child { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-top: -0.1em; }
+
+/* Subtitle — Meaningful, restrained */
+.hero-subtitle {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.7;
+  color: var(--color-neutral-600);
+  max-width: 65ch;
+  margin: var(--space-5) auto var(--space-8);
+  font-weight: 400;
+}
+
+/* CTA — Single primary action */
+.hero-cta { display: flex; justify-content: center; }
+.hero-cta .btn-primary {
+  padding: var(--space-4) var(--space-8);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+.hero-cta .btn-primary:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 ```
 
@@ -360,6 +410,7 @@ tr:last-child { border-bottom: none; }
 |------|--------|--------|
 | 2026-01-XX | Initial design system | Establish baseline for v1 launch |
 | 2026-12-13 | MeetingHive-inspired redesign | Modernize visual language, improve trust signals, richer cards, better hierarchy |
+| 2026-12-13 | Hero redesign (Microsoft AI inspired) | Full-screen minimal hero with elegant split title, refined subtitle, single CTA |
 
 ---
 
@@ -373,6 +424,7 @@ tr:last-child { border-bottom: none; }
 | Modify card look | `styles.css` → `.card` rules |
 | Change page layout | `styles.css` → layout patterns OR `templates/*.html` |
 | Add new page type | Create partial in `templates/partials/`, add to `build.js` |
+| Modify hero title/subtitle/CTA | `styles.css` → `.hero`, `.hero-title-line`, `.hero-subtitle`, `.hero-cta` rules |
 
 ---
 
