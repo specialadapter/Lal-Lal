@@ -18,15 +18,20 @@
 
   <header class="site-header">
     <div class="container">
-      <a href="/Lal-Lal/" class="logo" aria-label="Lal Lal home">
-        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
-        <span class="logo-text">Lal Lal</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <div class="header-left">
+        <a href="/Lal-Lal/" class="logo" aria-label="Lal Lal home">
+          <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+          <span class="logo-text">Lal Lal</span>
+        </a>
+      </div>
+      <nav class="header-center main-nav" aria-label="Main navigation">
         <a href="/Lal-Lal/businesses.html">Businesses</a>
         <a href="/Lal-Lal/groups.html">Groups</a>
         <a href="/Lal-Lal/events.html">Events</a>
       </nav>
+      <div class="header-right header-cta">
+        <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose" class="btn btn-primary" target="_blank" rel="noopener">Add Listing</a>
+      </div>
     </div>
   </header>
 
@@ -44,7 +49,7 @@
     <article class="listing-detail">
       <div class="container">
         <header class="detail-header">
-          <span class="category-badge">environment</span>
+          <span class="category-badge">Environment</span>
           <h1>Lalal Landcare Group</h1>
         </header>
 
@@ -52,7 +57,7 @@
           <div class="detail-grid">
   <div class="detail-main">
     
-    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&h=500&fit=crop" alt="" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-5);">
+    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&h=500&fit=crop" alt="" class="detail-image">
     
     <p class="detail-description">Volunteer group caring for local reserves and waterways. Monthly working bees, all welcome. Tools and morning tea provided.</p>
 
@@ -92,12 +97,20 @@
       <dd><a href="https://facebook.com/lalallandcare" target="_blank" rel="noopener">https://facebook.com/lalallandcare</a></dd>
     </dl>
     
+
+    
+    <div class="detail-tags">
+      <span class="tag">volunteer</span><span class="tag">environment</span><span class="tag">outdoors</span><span class="tag">free</span><span class="tag">family-friendly</span>
+    </div>
+    
   </div>
 
   <aside class="detail-sidebar">
     
-    <div class="detail-tags">
-      <span class="tag">volunteer</span><span class="tag">environment</span><span class="tag">outdoors</span><span class="tag">free</span><span class="tag">family-friendly</span>
+    <div class="sidebar-block">
+      <div class="sidebar-rating">4.8</div>
+      <div class="sidebar-stars">★★★★½</div>
+      <div class="sidebar-review-count">12 reviews</div>
     </div>
     
 
@@ -120,13 +133,46 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Built with care for the Lalal community. <a href="https://github.com/specialadapter/Lal-Lal">View source on GitHub</a> · <a href="/Lal-Lal/LICENSE">MIT licensed</a></p>
-      <nav class="footer-links" aria-label="Footer links">
-        <a href="/Lal-Lal/businesses.html">Businesses</a>
-        <a href="/Lal-Lal/groups.html">Groups</a>
-        <a href="/Lal-Lal/events.html">Events</a>
-        <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose">Contribute</a>
-      </nav>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/Lal-Lal/" class="footer-logo" aria-label="Lal Lal home">
+            <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+            <span class="logo-text">Lal Lal</span>
+          </a>
+          <p class="footer-tagline">Community directory for Lalal, Victoria — run by locals, for locals.</p>
+        </div>
+        <nav class="footer-column" aria-label="Businesses">
+          <h3 class="footer-heading">Businesses</h3>
+          <ul class="footer-links">
+            <li><a href="/Lal-Lal/businesses.html">All Businesses</a></li>
+            <li><a href="/Lal-Lal/businesses.html?category=cafe">Cafés &amp; Restaurants</a></li>
+            <li><a href="/Lal-Lal/businesses.html?category=accommodation">Accommodation</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Community">
+          <h3 class="footer-heading">Community</h3>
+          <ul class="footer-links">
+            <li><a href="/Lal-Lal/groups.html">Community Groups</a></li>
+            <li><a href="/Lal-Lal/events.html">Events Calendar</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Discover">
+          <h3 class="footer-heading">Discover</h3>
+          <ul class="footer-links">
+            <li><a href="/Lal-Lal/falls/">Lal Lal Falls</a></li>
+            <li><a href="/Lal-Lal/railway/">Railway Station</a></li>
+            <li><a href="/Lal-Lal/mining/">Mining History</a></li>
+            <li><a href="/Lal-Lal/reservoir/">Reservoir</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>Built with care for the Lalal community. <a href="https://github.com/specialadapter/Lal-Lal">View source on GitHub</a> · <a href="/Lal-Lal/LICENSE">MIT licensed</a></p>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+        </nav>
+      </div>
     </div>
   </footer>
 

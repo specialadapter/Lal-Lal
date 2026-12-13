@@ -1,0 +1,25 @@
+<article class="card" role="listitem">
+  {{#if image}}
+  <img src="{{image}}" alt="" class="card-image" loading="lazy">
+  {{/if}}
+  {{#if noImage}}
+  <div class="card-image" style="background: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-neutral-100) 100%);"></div>
+  {{/if}}
+  <div class="card-content">
+    <span class="card-category">{{category}}</span>
+    <h2 class="card-title"><a href="{{url}}">{{name}}</a></h2>
+    <p class="card-description">{{description}}</p>
+    <div class="card-meta">
+      {{#if rating}}
+      <div class="card-rating">
+        <span class="stars">{{stars}}</span>
+        <span class="count">({{reviewCount}})</span>
+      </div>
+      {{/if}}
+      {{#if price}}
+      <span class="card-price">{{price}}</span>
+      {{/if}}
+      <span class="card-type-badge">{{typeBadge}}</span>
+    </div>
+  </div>
+</article>

@@ -1,7 +1,7 @@
 <div class="detail-grid">
   <div class="detail-main">
     {{#if image}}
-    <img src="{{image}}" alt="" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-5);">
+    <img src="{{image}}" alt="" class="detail-image">
     {{/if}}
     <p class="detail-description">{{description}}</p>
 
@@ -46,12 +46,20 @@
       <dd><a href="{{website}}" target="_blank" rel="noopener">{{website}}</a></dd>
     </dl>
     {{/if}}
-  </div>
 
-  <aside class="detail-sidebar">
     {{#if tags}}
     <div class="detail-tags">
       {{tags}}
+    </div>
+    {{/if}}
+  </div>
+
+  <aside class="detail-sidebar">
+    {{#if rating}}
+    <div class="sidebar-block">
+      <div class="sidebar-rating">{{rating}}</div>
+      <div class="sidebar-stars">{{stars}}</div>
+      <div class="sidebar-review-count">{{reviewCount}} reviews</div>
     </div>
     {{/if}}
 
