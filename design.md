@@ -376,4 +376,67 @@ tr:last-child { border-bottom: none; }
 
 ---
 
+---
+
+## Page Structure Contracts (Immutable)
+
+> **These structures are locked.** When applying visual design inspiration from other sites, **only CSS tokens (colors, spacing, typography, shadows, radii, motion) may change.** The HTML structure, element hierarchy, semantic landmarks, content order, and responsive breakpoints must remain identical.
+
+Each page type has its own structure contract document:
+
+| Page Type | Structure Contract |
+|-----------|-------------------|
+| **Global Shell** (header, footer, skip link, SW) | [`docs/structure-global-shell.md`](docs/structure-global-shell.md) |
+| **Homepage** (`index.html`) | [`docs/structure-homepage.md`](docs/structure-homepage.md) |
+| **Directory Pages** (`businesses.html`, `groups.html`, `events.html`) | [`docs/structure-directory.md`](docs/structure-directory.md) |
+| **Detail Pages** (Business, Group, Event, Info) | [`docs/structure-detail.md`](docs/structure-detail.md) |
+| **404 Page** | [`docs/structure-404.md`](docs/structure-404.md) |
+| **Card Partials** (Expert & Service cards) | [`docs/structure-cards.md`](docs/structure-cards.md) |
+
+---
+
+## Visual Design Change Protocol
+
+When an agent is asked to "apply visual inspiration from [reference site]":
+
+### ✅ ALLOWED (Token-Only Changes)
+Edit `src/styles.css` `:root` and component rules:
+- Color palette (`--color-brand-*`, `--color-neutral-*`, `--color-accent-*`, `--color-focus`)
+- Dark mode overrides
+- Typography (`--font-heading`, `--font-body`, `--font-mono`, fluid clamp scales)
+- Spacing (`--space-1` through `--space-8`)
+- Border radius (`--radius-sm` through `--radius-full`)
+- Shadows (`--shadow-sm` through `--shadow-xl`)
+- Layout tokens (`--max-width`, `--max-width-narrow`, `--header-height`)
+- Breakpoint values (mobile/tablet/desktop/wide)
+- Component styles: `.btn-*`, `.card`, `.card-expert`, form inputs, badges, tables, step indicators
+- Transitions/motion (`--transition-fast`, `--transition-normal`, `prefers-reduced-motion`)
+
+### ❌ FORBIDDEN (Structure Changes)
+- Adding/removing/reordering HTML elements in any template
+- Changing semantic tags (`section`→`div`, `nav`→`aside`, etc.)
+- Changing landmark roles (`aria-label`, `role`, `aria-labelledby`)
+- Changing heading hierarchy (h1/h2/h3 order)
+- Changing content order within any section
+- Adding/removing sections on any page
+- Changing responsive breakpoint logic (grid column counts at each breakpoint)
+- Changing card partial structure (field order, wrapper elements)
+- Moving skip link, breadcrumb, or footer position
+- Adding JavaScript behavior (zero-JS constraint)
+
+### Verification Checklist (Agent Must Confirm)
+Before returning changes, verify:
+- [ ] `npm run build:validate` passes
+- [ ] `npm run build` succeeds
+- [ ] All 5 page types render without console errors
+- [ ] Vanity URLs work: `/<slug>/`, `/groups/<slug>.html`, `/events/<slug>.html`
+- [ ] Offline loads (Service Worker caches all pages)
+- [ ] Dark mode: all tokens swap correctly, contrast maintained
+- [ ] 200% browser zoom: no horizontal scroll, touch targets ≥ 44×44px
+- [ ] Heading hierarchy: one h1 per page, logical h2/h3 order
+- [ ] Focus visible on all interactive elements
+- [ ] `prefers-reduced-motion`: transitions disabled
+
+---
+
 *This document lives alongside `technology.md`. Technology = how it works. Design = how it looks and feels. Both evolve together.*
