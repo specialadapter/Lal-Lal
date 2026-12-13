@@ -16,50 +16,87 @@
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
 
+  <!-- Header — Exact MeetingHive layout -->
   <header class="site-header">
     <div class="container">
-      <a href="{{basePath}}/" class="logo" aria-label="Lal Lal home">
-        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
-        <span class="logo-text">Lal Lal</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <div class="header-left">
+        <a href="{{basePath}}/" class="logo" aria-label="Lal Lal home">
+          <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+          <span class="logo-text">Lal Lal</span>
+        </a>
+      </div>
+      <nav class="header-center main-nav" aria-label="Main navigation">
         <a href="{{basePath}}/businesses.html">Businesses</a>
         <a href="{{basePath}}/groups.html">Groups</a>
         <a href="{{basePath}}/events.html">Events</a>
       </nav>
+      <div class="header-right header-cta">
+        <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose" class="btn btn-primary" target="_blank" rel="noopener">Add Listing</a>
+      </div>
     </div>
   </header>
 
   <main id="main" class="main-content">
-    <!-- Hero -->
+    <!-- Hero — Left-aligned, search-forward -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-content">
-        <span class="hero-badge">Community directory for Lalal, Victoria</span>
-        <h1 id="hero-title">What's here. What's on.</h1>
-        <p class="lead">Discover local businesses, community groups, upcoming events, and the stories that make Lalal home.</p>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge">Community directory for Lalal, Victoria</span>
+          <h1 id="hero-title">What's here. What's on.</h1>
+          <p class="lead">Discover local businesses, community groups, upcoming events, and the stories that make Lalal home.</p>
 
-        <div class="hero-actions">
-          <a href="{{basePath}}/businesses.html" class="btn btn-primary btn-lg">Explore Businesses</a>
-          <a href="{{basePath}}/groups.html" class="btn btn-secondary btn-lg">Join a Group</a>
-        </div>
-
-        <form class="hero-search" role="search" aria-label="Search directory">
-          <div class="search-form">
-            <input type="search" class="search-input" placeholder="Search businesses, groups, events..." aria-label="Search directory">
-            <button type="submit" class="btn btn-primary">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <span class="visually-hidden">Search</span>
-            </button>
+          <div class="hero-search" role="search" aria-label="Search directory">
+            <form class="search-form" action="{{basePath}}/search.html" method="get">
+              <div class="search-input-wrapper">
+                <input type="search" name="q" class="search-input" placeholder="Search businesses, groups, events..." aria-label="Search directory">
+              </div>
+              <select name="category" class="search-category" aria-label="Filter by category">
+                <option value="">All Categories</option>
+                <option value="businesses">Businesses</option>
+                <option value="groups">Groups</option>
+                <option value="events">Events</option>
+                <option value="info">Local History</option>
+              </select>
+              <button type="submit" class="search-submit" aria-label="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </button>
+            </form>
           </div>
-        </form>
 
-        <div class="hero-categories" aria-label="Popular categories">
-          <a href="{{basePath}}/businesses.html?category=cafe" class="hero-category">☕ Cafés</a>
-          <a href="{{basePath}}/businesses.html?category=accommodation" class="hero-category">🏨 Stay</a>
-          <a href="{{basePath}}/groups.html?category=community" class="hero-category">👥 Community</a>
-          <a href="{{basePath}}/events.html?category=market" class="hero-category">🛍️ Markets</a>
-          <a href="{{basePath}}/events.html?category=workshop" class="hero-category">🎨 Workshops</a>
-          <a href="{{basePath}}/groups.html?category=sport" class="hero-category">⚽ Sport</a>
+          <div class="hero-categories" aria-label="Popular categories">
+            <a href="{{basePath}}/businesses.html?category=cafe" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">☕</span>
+              <span class="hero-category-label">Cafés</span>
+            </a>
+            <a href="{{basePath}}/businesses.html?category=accommodation" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">🏨</span>
+              <span class="hero-category-label">Stay</span>
+            </a>
+            <a href="{{basePath}}/groups.html?category=community" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">👥</span>
+              <span class="hero-category-label">Community</span>
+            </a>
+            <a href="{{basePath}}/events.html?category=market" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">🛍️</span>
+              <span class="hero-category-label">Markets</span>
+            </a>
+            <a href="{{basePath}}/events.html?category=workshop" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">🎨</span>
+              <span class="hero-category-label">Workshops</span>
+            </a>
+            <a href="{{basePath}}/groups.html?category=sport" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">⚽</span>
+              <span class="hero-category-label">Sport</span>
+            </a>
+            <a href="{{basePath}}/businesses.html?category=health" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">🏥</span>
+              <span class="hero-category-label">Health</span>
+            </a>
+            <a href="{{basePath}}/info/falls/" class="hero-category">
+              <span class="hero-category-icon" aria-hidden="true">🏞️</span>
+              <span class="hero-category-label">Falls</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -75,13 +112,45 @@
           <dt>{{infoCount}}</dt><dd>Local history pages</dd>
         </dl>
       </div>
+    </div>
     </section>
 
-    <!-- Businesses -->
+    <!-- Category Grid — "Discover" style -->
+    <section class="directory-section" aria-labelledby="categories-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="categories-heading">Explore by Category</h2>
+        </header>
+        <div class="category-grid" role="list">
+          <a href="{{basePath}}/businesses.html" class="category-card" role="listitem">
+            <span class="category-card-icon" aria-hidden="true">🏪</span>
+            <span class="category-card-name">Businesses &amp; Services</span>
+            <span class="category-card-count">{{businessCount}} listings</span>
+          </a>
+          <a href="{{basePath}}/groups.html" class="category-card" role="listitem">
+            <span class="category-card-icon" aria-hidden="true">👥</span>
+            <span class="category-card-name">Community Groups</span>
+            <span class="category-card-count">{{groupCount}} groups</span>
+          </a>
+          <a href="{{basePath}}/events.html" class="category-card" role="listitem">
+            <span class="category-card-icon" aria-hidden="true">📅</span>
+            <span class="category-card-name">Events Calendar</span>
+            <span class="category-card-count">{{eventCount}} events</span>
+          </a>
+          <a href="{{basePath}}/" class="category-card" role="listitem">
+            <span class="category-card-icon" aria-hidden="true">🏞️</span>
+            <span class="category-card-name">Discover Lal Lal</span>
+            <span class="category-card-count">{{infoCount}} places</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Businesses -->
     <section class="directory-section" aria-labelledby="businesses-heading">
       <div class="container">
         <header class="section-header">
-          <h2 id="businesses-heading">Businesses &amp; Services</h2>
+          <h2 id="businesses-heading">Featured Businesses</h2>
           <a href="{{basePath}}/businesses.html" class="view-all">View all {{businessCount}} →</a>
         </header>
         <div class="card-grid" role="list">
@@ -90,7 +159,7 @@
       </div>
     </section>
 
-    <!-- Groups -->
+    <!-- Featured Groups — Expert-style cards -->
     <section class="directory-section" aria-labelledby="groups-heading">
       <div class="container">
         <header class="section-header">
@@ -103,7 +172,7 @@
       </div>
     </section>
 
-    <!-- Events -->
+    <!-- Featured Events -->
     <section class="directory-section" aria-labelledby="events-heading">
       <div class="container">
         <header class="section-header">
@@ -116,7 +185,7 @@
       </div>
     </section>
 
-    <!-- How it works -->
+    <!-- How It Works — Exact MeetingHive step cards -->
     <section class="how-it-works" aria-labelledby="how-heading">
       <div class="container">
         <header class="section-header">
@@ -142,7 +211,7 @@
       </div>
     </section>
 
-    <!-- Testimonials -->
+    <!-- Testimonials — Exact MeetingHive design -->
     <section class="testimonials" aria-labelledby="testimonials-heading">
       <div class="container">
         <header class="section-header">
@@ -186,19 +255,7 @@
       </div>
     </section>
 
-    <!-- Discover Lal Lal (info pages) -->
-    <section class="directory-section" aria-labelledby="info-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="info-heading">Discover Lal Lal</h2>
-        </header>
-        <div class="info-grid" role="list">
-          {{featuredInfo}}
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
+    <!-- Split CTA — "Get Started" exact layout -->
     <section class="cta-section" aria-labelledby="cta-heading">
       <div class="container">
         <h2 id="cta-heading" class="visually-hidden">Get involved</h2>
@@ -209,7 +266,7 @@
             </div>
             <h3>I need something</h3>
             <p>Find a café, join a group, book an event, or explore local history.</p>
-            <a href="{{basePath}}/businesses.html" class="btn btn-primary">Browse directory</a>
+            <a href="{{basePath}}/businesses.html" class="btn btn-primary">Browse Directory</a>
           </article>
           <article class="cta-card">
             <div class="cta-icon" aria-hidden="true">
@@ -217,36 +274,65 @@
             </div>
             <h3>I run something</h3>
             <p>Add your business, list your group, or promote your event — free and community-run.</p>
-            <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose" class="btn btn-secondary" target="_blank" rel="noopener">Add a listing</a>
+            <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose" class="btn btn-secondary" target="_blank" rel="noopener">Add a Listing</a>
           </article>
         </div>
       </div>
     </section>
-
-    <section class="how-it-works" aria-labelledby="contribute-heading" style="background: var(--color-white);">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="contribute-heading">Contribute</h2>
-        </header>
-        <ul class="steps" style="list-style: none; padding: 0; display: grid; gap: var(--space-3);">
-          <li style="display: flex; gap: var(--space-3); align-items: flex-start;"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-700); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem;">1</span><div><strong>Open an issue</strong> on GitHub to add or update a listing</div></li>
-          <li style="display: flex; gap: var(--space-3); align-items: flex-start;"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-700); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem;">2</span><div><strong>Fill in the template</strong> — name, category, description, contact details</div></li>
-          <li style="display: flex; gap: var(--space-3); align-items: flex-start;"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--color-brand-100); color: var(--color-brand-700); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem;">3</span><div><strong>We'll review &amp; publish</strong> — usually within 48 hours</div></li>
-        </ul>
-      </div>
-    </section>
   </main>
 
+  <!-- Footer — Exact MeetingHive column layout -->
   <footer class="site-footer">
     <div class="container">
-      <p>Built with care for the Lalal community. <a href="https://github.com/specialadapter/Lal-Lal">View source on GitHub</a> · <a href="{{basePath}}/LICENSE">MIT licensed</a></p>
-      <nav class="footer-links" aria-label="Footer links">
-        <a href="{{basePath}}/businesses.html">Businesses</a>
-        <a href="{{basePath}}/groups.html">Groups</a>
-        <a href="{{basePath}}/events.html">Events</a>
-        <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose">Contribute</a>
-      </nav>
-      <p class="footer-contact">Dale — <a href="mailto:dale@lallal.com">dale@lallal.com</a></p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="{{basePath}}/" class="footer-logo" aria-label="Lal Lal home">
+            <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+            <span class="logo-text">Lal Lal</span>
+          </a>
+          <p class="footer-tagline">Community directory for Lalal, Victoria — run by locals, for locals. Fast, offline-capable, no tracking.</p>
+          <nav class="footer-social" aria-label="Social links">
+            <a href="https://github.com/specialadapter/Lal-Lal" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+            <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+          </nav>
+        </div>
+        <nav class="footer-column" aria-label="Businesses">
+          <h3 class="footer-heading">Businesses</h3>
+          <ul class="footer-links">
+            <li><a href="{{basePath}}/businesses.html?category=cafe">Cafés &amp; Restaurants</a></li>
+            <li><a href="{{basePath}}/businesses.html?category=accommodation">Accommodation</a></li>
+            <li><a href="{{basePath}}/businesses.html?category=retail">Retail &amp; Farm Gate</a></li>
+            <li><a href="{{basePath}}/businesses.html?category=health">Health &amp; Professional</a></li>
+            <li><a href="{{basePath}}/businesses.html">All Businesses</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Community">
+          <h3 class="footer-heading">Community</h3>
+          <ul class="footer-links">
+            <li><a href="{{basePath}}/groups.html">Community Groups</a></li>
+            <li><a href="{{basePath}}/events.html">Events Calendar</a></li>
+            <li><a href="{{basePath}}/groups.html?category=sport">Sport &amp; Recreation</a></li>
+            <li><a href="{{basePath}}/groups.html?category=arts">Arts &amp; Culture</a></li>
+            <li><a href="{{basePath}}/groups.html?category=environment">Environment</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Discover">
+          <h3 class="footer-heading">Discover Lal Lal</h3>
+          <ul class="footer-links">
+            <li><a href="{{basePath}}/falls/">Lal Lal Falls</a></li>
+            <li><a href="{{basePath}}/railway/">Railway Station</a></li>
+            <li><a href="{{basePath}}/mining/">Mining History</a></li>
+            <li><a href="{{basePath}}/reservoir/">Lal Lal Reservoir</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>Built with care for the Lalal community. <a href="https://github.com/specialadapter/Lal-Lal">View source on GitHub</a> · <a href="{{basePath}}/LICENSE">MIT licensed</a></p>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+        </nav>
+      </div>
     </div>
   </footer>
 

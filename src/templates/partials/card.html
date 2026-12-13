@@ -1,8 +1,38 @@
+<!-- Expert-style card (Groups) -->
+{{#if isExpert}}
+<article class="card-expert" role="listitem">
+  {{#if image}}
+  <img src="{{image}}" alt="" class="card-expert-avatar" loading="lazy">
+  {{else}}
+  <div class="card-expert-avatar" style="background: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-neutral-100) 100%); display: flex; align-items: center; justify-content: center; color: var(--color-neutral-300); font-size: 1.5rem;">👥</div>
+  {{/if}}
+  <div class="card-expert-content">
+    <h2 class="card-expert-name"><a href="{{url}}">{{name}}</a></h2>
+    <div class="card-expert-meta">
+      <span>{{category}}</span>
+      {{#if rating}}
+      <span class="card-expert-rating">
+        <span class="stars">{{stars}}</span>
+        <span class="count">({{reviewCount}})</span>
+      </span>
+      {{/if}}
+    </div>
+  </div>
+  <div class="card-expert-actions">
+    {{#if price}}
+    <span class="card-expert-price">{{price}}</span>
+    {{/if}}
+    <a href="{{url}}" class="btn btn-secondary btn-sm">View Details</a>
+  </div>
+</article>
+{{/if}}
+
+<!-- Service-style card (Businesses, Events, Info) -->
+{{#if notExpert}}
 <article class="card" role="listitem">
   {{#if image}}
   <img src="{{image}}" alt="" class="card-image" loading="lazy">
-  {{/if}}
-  {{#if noImage}}
+  {{else}}
   <div class="card-image" style="background: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-neutral-100) 100%);"></div>
   {{/if}}
   <div class="card-content">
@@ -23,3 +53,4 @@
     </div>
   </div>
 </article>
+{{/if}}

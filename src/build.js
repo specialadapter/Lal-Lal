@@ -212,6 +212,55 @@ function starsFromRating(rating) {
   return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
 }
 
+function getTypeBadge(type) {
+  switch (type) {
+    case 'businesses': return 'Business';
+    case 'groups': return 'Group';
+    case 'events': return 'Event';
+    case 'info': return 'Info';
+    default: return 'Listing';
+  }
+}
+
+function getCategoryDisplayName(category, type) {
+  const displays = {
+    businesses: {
+      cafe: 'Cafés', restaurant: 'Restaurants', pub: 'Pubs', accommodation: 'Accommodation',
+      retail: 'Retail', 'farm-gate': 'Farm Gate', health: 'Health', professional: 'Professional',
+      trades: 'Trades', automotive: 'Automotive', other: 'Other'
+    },
+    groups: {
+      community: 'Community', sport: 'Sport', arts: 'Arts', environment: 'Environment',
+      'health-support': 'Health Support', education: 'Education', seniors: 'Seniors',
+      youth: 'Youth', emergency: 'Emergency', other: 'Other'
+    },
+    events: {
+      market: 'Markets', workshop: 'Workshops', fundraiser: 'Fundraisers', festival: 'Festivals',
+      meetup: 'Meetups', class: 'Classes', performance: 'Performances', other: 'Other'
+    },
+    info: {
+      'natural-feature': 'Natural Features', heritage: 'Heritage', infrastructure: 'Infrastructure', cultural: 'Cultural'
+    }
+  };
+  return displays[type]?.[category] || category;
+}
+
+function generateCategoryFilters(items, type) {
+  const categories = new Map();
+  for (const item of items) {
+    const cat = item.validated.category;
+    categories.set(cat, (categories.get(cat) || 0) + 1);
+  }
+  return Array.from(categories.entries())
+    .map(([cat, count]) => `
+      <label class="filter-option">
+        <input type="checkbox" name="category" value="${cat}">
+        <span>${getCategoryDisplayName(cat, type)}</span>
+        <span style="margin-left:auto;color:var(--color-neutral-500);font-size:0.75rem;">(${count})</span>
+      </label>
+    `).join('');
+}
+
 // ─── Main Build ─────────────────────────────────────────────────────────────
 
 async function build() {
@@ -251,22 +300,12 @@ async function build() {
 
   // ─── Generate pages ────────────────────────────────────────────────────
 
-  function getTypeBadge(type) {
-    switch (type) {
-      case 'businesses': return 'Business';
-      case 'groups': return 'Group';
-      case 'events': return 'Event';
-      case 'info': return 'Info';
-      default: return 'Listing';
-    }
-  }
-
   // Homepage (directory with featured sections)
   const featuredBusinesses = businesses.slice(0, 6).map(item => {
     const v = item.validated;
-    return renderTemplate('partials/card', {
+    return renderTemplate('partials/card-service', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'businesses'),
       description: v.description.slice(0, 120) + '…',
       url: getBusinessOutputPath(item.slug).url,
       type: 'businesses',
@@ -282,9 +321,9 @@ async function build() {
 
   const featuredGroups = groups.slice(0, 6).map(item => {
     const v = item.validated;
-    return renderTemplate('partials/card', {
+    return renderTemplate('partials/card-expert', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'groups'),
       description: v.description.slice(0, 120) + '…',
       url: `${BASE_PATH}/groups/${item.slug}.html`,
       type: 'groups',
@@ -300,9 +339,9 @@ async function build() {
 
   const featuredEvents = events.slice(0, 6).map(item => {
     const v = item.validated;
-    return renderTemplate('partials/card', {
+    return renderTemplate('partials/card-service', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'events'),
       description: v.description.slice(0, 120) + '…',
       url: `${BASE_PATH}/events/${item.slug}.html`,
       type: 'events',
@@ -318,9 +357,9 @@ async function build() {
 
   const featuredInfo = infoPages.map(item => {
     const v = item.validated;
-    return renderTemplate('partials/card', {
+    return renderTemplate('partials/card-service', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'info'),
       description: v.description.slice(0, 120) + '…',
       url: `${BASE_PATH}/${item.slug}/`,
       type: 'info',
@@ -348,6 +387,12 @@ async function build() {
   }));
 
   // Directory pages
+  const typeDescriptions = {
+    businesses: 'businesses & services',
+    groups: 'community groups',
+    events: 'upcoming events',
+  };
+
   for (const [type, items, title, plural, count] of [
     ['businesses', businesses, 'Businesses & Services', 'business', businesses.length],
     ['groups', groups, 'Community Groups', 'group', groups.length],
@@ -361,9 +406,10 @@ async function build() {
       } else {
         url = `${BASE_PATH}/${type}/${item.slug}.html`;
       }
-      return renderTemplate('partials/card', {
+      const template = type === 'groups' ? 'partials/card-expert' : 'partials/card-service';
+      return renderTemplate(template, {
         name: v.name,
-        category: v.category,
+        category: getCategoryDisplayName(v.category, type),
         description: v.description.slice(0, 160) + '…',
         url,
         type,
@@ -377,12 +423,16 @@ async function build() {
       });
     }).join('');
 
+    const categoryFilters = generateCategoryFilters(items, type);
+
     writeFile(path.join(PUBLIC_DIR, `${type}.html`), renderTemplate('directory', {
       title: `${title} — Lal Lal`,
       pageTitle: title,
       cards,
       type,
       count,
+      pageDescription: `${count} ${typeDescriptions[type]} in and around Lalal, Victoria`,
+      categories: categoryFilters,
       basePath: BASE_PATH,
     }));
   }
@@ -392,7 +442,7 @@ async function build() {
     const v = item.validated;
     const detailHtml = renderTemplate('partials/business-detail', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'businesses'),
       description: v.description,
       address: v.address || '',
       phone: v.phone || '',
@@ -420,7 +470,7 @@ async function build() {
     writeFile(path.join(dir, file), renderTemplate('detail', {
       title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'businesses'),
       detailHtml,
       type: 'businesses',
       backUrl: '/businesses.html',
@@ -435,7 +485,7 @@ async function build() {
     const v = item.validated;
     const detailHtml = renderTemplate('partials/group-detail', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'groups'),
       description: v.description,
       meetingTime: v.meeting_time || '',
       meetingLocation: v.meeting_location || '',
@@ -446,13 +496,16 @@ async function build() {
       tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
       lastVerified: v.last_verified ? `Last verified: ${v.last_verified}` : '',
       image: v.image || '',
+      rating: v.rating ?? '',
+      reviewCount: v.review_count ?? '',
+      stars: starsFromRating(v.rating),
     });
 
     const groupUrl = `${BASE_PATH}/groups/${item.slug}.html`;
     writeFile(path.join(PUBLIC_DIR, 'groups', `${item.slug}.html`), renderTemplate('detail', {
       title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'groups'),
       detailHtml,
       type: 'groups',
       backUrl: '/groups.html',
@@ -469,7 +522,7 @@ async function build() {
     const endDate = v.end_date ? ` – ${format(parse(v.end_date, 'yyyy-MM-dd', new Date()), 'EEEE d MMMM yyyy')}` : '';
     const detailHtml = renderTemplate('partials/event-detail', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'events'),
       description: v.description,
       date: `${startDate}${endDate}`,
       startTime: v.start_time || '',
@@ -482,13 +535,16 @@ async function build() {
       tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
       lastVerified: v.last_verified ? `Last verified: ${v.last_verified}` : '',
       image: v.image || '',
+      rating: v.rating ?? '',
+      reviewCount: v.review_count ?? '',
+      stars: starsFromRating(v.rating),
     });
 
     const eventUrl = `${BASE_PATH}/events/${item.slug}.html`;
     writeFile(path.join(PUBLIC_DIR, 'events', `${item.slug}.html`), renderTemplate('detail', {
       title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'events'),
       detailHtml,
       type: 'events',
       backUrl: '/events.html',
@@ -503,7 +559,7 @@ async function build() {
     const v = item.validated;
     const detailHtml = renderTemplate('partials/info-detail', {
       name: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'info'),
       description: v.description,
       location: v.location || '',
       tags: (v.tags || []).map(t => `<span class="tag">${t}</span>`).join(''),
@@ -515,7 +571,7 @@ async function build() {
     writeFile(path.join(PUBLIC_DIR, item.slug, 'index.html'), renderTemplate('detail', {
       title: `${v.name} — Lal Lal`,
       pageTitle: v.name,
-      category: v.category,
+      category: getCategoryDisplayName(v.category, 'info'),
       detailHtml,
       type: 'info',
       backUrl: '/',

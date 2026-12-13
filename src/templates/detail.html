@@ -18,15 +18,20 @@
 
   <header class="site-header">
     <div class="container">
-      <a href="{{basePath}}/" class="logo" aria-label="Lal Lal home">
-        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
-        <span class="logo-text">Lal Lal</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
+      <div class="header-left">
+        <a href="{{basePath}}/" class="logo" aria-label="Lal Lal home">
+          <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+          <span class="logo-text">Lal Lal</span>
+        </a>
+      </div>
+      <nav class="header-center main-nav" aria-label="Main navigation">
         <a href="{{basePath}}/businesses.html">Businesses</a>
         <a href="{{basePath}}/groups.html">Groups</a>
         <a href="{{basePath}}/events.html">Events</a>
       </nav>
+      <div class="header-right header-cta">
+        <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose" class="btn btn-primary" target="_blank" rel="noopener">Add Listing</a>
+      </div>
     </div>
   </header>
 
@@ -64,13 +69,46 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Built with care for the Lalal community. <a href="https://github.com/specialadapter/Lal-Lal">View source on GitHub</a> · <a href="{{basePath}}/LICENSE">MIT licensed</a></p>
-      <nav class="footer-links" aria-label="Footer links">
-        <a href="{{basePath}}/businesses.html">Businesses</a>
-        <a href="{{basePath}}/groups.html">Groups</a>
-        <a href="{{basePath}}/events.html">Events</a>
-        <a href="https://github.com/specialadapter/Lal-Lal/issues/new/choose">Contribute</a>
-      </nav>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="{{basePath}}/" class="footer-logo" aria-label="Lal Lal home">
+            <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 2.5L25.5 9 16 14.5 6.5 9 16 4.5z"/></svg>
+            <span class="logo-text">Lal Lal</span>
+          </a>
+          <p class="footer-tagline">Community directory for Lalal, Victoria — run by locals, for locals.</p>
+        </div>
+        <nav class="footer-column" aria-label="Businesses">
+          <h3 class="footer-heading">Businesses</h3>
+          <ul class="footer-links">
+            <li><a href="{{basePath}}/businesses.html">All Businesses</a></li>
+            <li><a href="{{basePath}}/businesses.html?category=cafe">Cafés &amp; Restaurants</a></li>
+            <li><a href="{{basePath}}/businesses.html?category=accommodation">Accommodation</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Community">
+          <h3 class="footer-heading">Community</h3>
+          <ul class="footer-links">
+            <li><a href="{{basePath}}/groups.html">Community Groups</a></li>
+            <li><a href="{{basePath}}/events.html">Events Calendar</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-column" aria-label="Discover">
+          <h3 class="footer-heading">Discover</h3>
+          <ul class="footer-links">
+            <li><a href="{{basePath}}/falls/">Lal Lal Falls</a></li>
+            <li><a href="{{basePath}}/railway/">Railway Station</a></li>
+            <li><a href="{{basePath}}/mining/">Mining History</a></li>
+            <li><a href="{{basePath}}/reservoir/">Reservoir</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>Built with care for the Lalal community. <a href="https://github.com/specialadapter/Lal-Lal">View source on GitHub</a> · <a href="{{basePath}}/LICENSE">MIT licensed</a></p>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+        </nav>
+      </div>
     </div>
   </footer>
 
