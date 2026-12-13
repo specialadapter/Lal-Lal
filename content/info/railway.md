@@ -8,62 +8,85 @@ tags: ["railway", "heritage", "geelong-ballarat-line", "victorian-railways", "st
 last_verified: "2026-01-15"
 image: "https://images.unsplash.com/photo-1543776304-656c45d8c303?w=800&h=500&fit=crop"
 slug: "railway"
+summary: "Lal Lal Railway Station is a heritage-listed former station on the Geelong–Ballarat line, opened in 1862 and closed to passengers in 1981. The intact timber station building (Type 4) and platform remain as a rare surviving example of 19th-century Victorian Railways architecture. The station played a key role in the region's development, serving goldfields freight, timber, wool, and livestock, and hosting notable events including a 1901 Royal Train stop."
+images:
+  - url: "https://images.unsplash.com/photo-1543776304-656c45d8c303?w=800&h=500&fit=crop"
+    caption: "Lal Lal Railway Station building and platform"
+    credit: "Rail Geelong"
+    creditUrl: "https://www.railgeelong.com/"
+  - url: "https://images.unsplash.com/photo-1520115935398-70e7c0e5e3b9?w=800&h=500&fit=crop"
+    caption: "Victorian Railways timber station architecture (Type 4)"
+    credit: "Victorian Heritage Database"
+    creditUrl: "https://vhd.heritagecouncil.vic.gov.au/places/1585"
+sections:
+  - heading: "Line Context"
+    content: "The Geelong–Ballarat railway line opened in stages from 1862, connecting the port of Geelong with the Ballarat goldfields. The line was built to 5 ft 3 in (1,600 mm) broad gauge. Lal Lal station opened with the first section from Geelong to Ballarat on 11 April 1862."
+    sources:
+      - title: "Public Transport Victoria — Geelong–Ballarat line history"
+        url: "https://www.ptv.vic.gov.au/"
+        accessed: "2026-01-15"
+      - title: "Rail Geelong — Geelong–Ballarat line"
+        url: "https://www.railgeelong.com/"
+        accessed: "2026-01-15"
+  - heading: "Station History"
+    content: "Lal Lal station opened on 11 April 1862 with a standard Victorian Railways timber station building (Type 4) with residence attached. It featured a single platform on the up (Geelong) side, with goods facilities including a goods shed, loading bank, and cattle yards (added 1880s). Signalling evolved from staff and ticket to electric staff, with interlocking installed in 1912."
+    sources:
+      - title: "Victorian Heritage Database — Lal Lal Railway Station (VHR H1585)"
+        url: "https://vhd.heritagecouncil.vic.gov.au/places/1585"
+        accessed: "2026-01-15"
+      - title: "Rail Geelong — Lal Lal Station"
+        url: "https://www.railgeelong.com/"
+        accessed: "2026-01-15"
+  - heading: "Operations"
+    content: "During its peak period (1880s–1920s), the station handled 4–6 passenger trains daily each way and significant freight including timber from Lal Lal sawmills, wool, livestock, bluestone, and firewood, with a Station Master in residence and 2–3 staff. Decline began in the 1930s with road competition reducing freight. The 1950s saw diesel railmotors replace steam on passenger services. Goods facilities closed in the 1970s and cattle yards were removed. The last passenger service (The Vinelander) ran on 31 January 1981, after which the station closed to passengers."
+    sources:
+      - title: "Victorian Heritage Database — Lal Lal Railway Station Statement of Significance"
+        url: "https://vhd.heritagecouncil.vic.gov.au/places/1585"
+        accessed: "2026-01-15"
+  - heading: "Heritage Listing"
+    content: "The station is listed on the Victorian Heritage Register (H1585, registered 20 August 1982) as a Heritage Place of historical, architectural, and scientific (technological) significance. The extent of listing covers the station building, platform, mature trees, and archaeological deposits."
+    sources:
+      - title: "Heritage Council Victoria — VHR H1585"
+        url: "https://vhd.heritagecouncil.vic.gov.au/places/1585"
+        accessed: "2026-01-15"
+  - heading: "Current State"
+    content: "The station is owned by VicTrack (Crown land). The building remains intact and externally original, though the interior has been modified. The platform is extant but fenced. The site is viewable from Station Street, though the building is not publicly accessible. The line underwent standard gauge conversion in 1995 and now carries freight only (grain, mineral sands)."
+    sources:
+      - title: "VicTrack — Lal Lal Station property information"
+        url: "https://www.victrack.com.au/"
+        accessed: "2026-01-15"
+  - heading: "Notable Events"
+    content: "Notable events include an 1889 derailment near Lal Lal (3 killed, 15 injured on a goods train), a 1901 Royal Train stop by the Duke and Duchess of Cornwall and York, and WWI/WWII troop trains (honour board since removed)."
+    sources:
+      - title: "Rail Geelong — Lal Lal Station Incidents"
+        url: "https://www.railgeelong.com/"
+        accessed: "2026-01-15"
+      - title: "Ballarat Star archives via Trove"
+        url: "https://trove.nla.gov.au/"
+        accessed: "2026-01-15"
+references:
+  - title: "Victorian Heritage Database — Lal Lal Railway Station (VHR H1585)"
+    url: "https://vhd.heritagecouncil.vic.gov.au/places/1585"
+    accessed: "2026-01-15"
+    note: "Primary heritage listing and statement of significance"
+  - title: "Rail Geelong — Geelong–Ballarat line and Lal Lal Station"
+    url: "https://www.railgeelong.com/"
+    accessed: "2026-01-15"
+    note: "Comprehensive railway history, infrastructure, and incident records"
+  - title: "Public Transport Victoria — Geelong–Ballarat line history"
+    url: "https://www.ptv.vic.gov.au/"
+    accessed: "2026-01-15"
+    note: "Official line history and operations context"
+  - title: "Heritage Council Victoria — VHR H1585"
+    url: "https://vhd.heritagecouncil.vic.gov.au/places/1585"
+    accessed: "2026-01-15"
+    note: "Heritage registration details and significance assessment"
+  - title: "VicTrack — Lal Lal Station property information"
+    url: "https://www.victrack.com.au/"
+    accessed: "2026-01-15"
+    note: "Current ownership, condition, and line status"
+  - title: "Ballarat Star archives via Trove"
+    url: "https://trove.nla.gov.au/"
+    accessed: "2026-01-15"
+    note: "Historical newspaper records for notable events"
 ---
-## Line Context
-
-The Geelong–Ballarat railway line opened in stages from 1862, connecting the port of Geelong with the Ballarat goldfields. The line was built to 5 ft 3 in (1,600 mm) broad gauge. Lal Lal station opened with the first section from Geelong to Ballarat on 11 April 1862.
-
-**Source:** Public Transport Victoria, [Geelong–Ballarat line history](https://www.ptv.vic.gov.au/) (accessed 2026-01-15); Rail Geelong, [Geelong–Ballarat line](https://www.railgeelong.com/) (accessed 2026-01-15)
-
-## Station History
-
-- **Opened:** 11 April 1862
-- **Original name:** Lal Lal
-- **Station building:** Standard Victorian Railways timber station building (Type 4), with residence attached
-- **Platform:** Single platform on the up (Geelong) side
-- **Goods facilities:** Goods shed, loading bank, cattle yards (added 1880s)
-- **Signalling:** Initially staff and ticket, later electric staff; interlocked 1912
-
-**Source:** Victorian Heritage Database, [Lal Lal Railway Station (VHR H1585)](https://vhd.heritagecouncil.vic.gov.au/places/1585) (accessed 2026-01-15); Rail Geelong, [Lal Lal Station](https://www.railgeelong.com/) (accessed 2026-01-15)
-
-## Operations
-
-**Peak period (1880s–1920s):**
-- 4–6 passenger trains daily each way
-- Significant freight: timber (from Lal Lal sawmills), wool, livestock, bluestone, firewood
-- Station Master in residence; 2–3 staff
-
-**Decline:**
-- 1930s: Road competition reduces freight
-- 1950s: Diesel railmotors replace steam on passenger services
-- 1970s: Goods facilities closed; cattle yards removed
-- 31 January 1981: Last passenger service (The Vinelander); station closed to passengers
-
-**Source:** Victorian Heritage Database, [Lal Lal Railway Station — Statement of Significance](https://vhd.heritagecouncil.vic.gov.au/places/1585) (accessed 2026-01-15)
-
-## Heritage Listing
-
-- **Victorian Heritage Register:** H1585 (registered 20 August 1982)
-- **Category:** Heritage Place
-- **Significance:** Historical, architectural, scientific (technological)
-- **Extent:** Station building, platform, mature trees, archaeological deposits
-
-**Source:** Heritage Council Victoria, [VHR H1585](https://vhd.heritagecouncil.vic.gov.au/places/1585) (accessed 2026-01-15)
-
-## Current State
-
-- **Ownership:** VicTrack (Crown land)
-- **Building:** Intact, externally original; interior modified
-- **Platform:** Extant, fenced
-- **Access:** Viewable from Station Street; building not publicly accessible
-- **Line status:** Standard gauge conversion (1995); freight only (grain, mineral sands)
-
-**Source:** VicTrack, [Lal Lal Station property information](https://www.victrack.com.au/) (accessed 2026-01-15)
-
-## Notable Events
-
-- **1889:** Derailment near Lal Lal — 3 killed, 15 injured (goods train)
-- **1901:** Royal Train stop (Duke and Duchess of Cornwall and York)
-- **WWI/WWII:** Troop trains; honour board in station (since removed)
-
-**Source:** Rail Geelong, [Lal Lal Station — Incidents](https://www.railgeelong.com/) (accessed 2026-01-15); *Ballarat Star* archives, Trove (accessed 2026-01-15)

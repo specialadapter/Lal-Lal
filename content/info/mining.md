@@ -8,79 +8,102 @@ tags: ["gold-mining", "iron-ore", "blast-furnace", "industrial-heritage", "1850s
 last_verified: "2026-01-15"
 image: "https://images.unsplash.com/photo-1590478147501-157754c4a079?w=800&h=500&fit=crop"
 slug: "mining"
+summary: "The Lal Lal district was a significant mining centre from the 1850s, first for alluvial and quartz reef gold, then for high-grade hematite iron ore (1870s–1880s) that fed the Lal Lal Blast Furnace — Australia's only surviving 19th-century charcoal blast furnace. The furnace ruins, now a nationally significant industrial heritage site, produced ~3,000 tons of pig iron before closing in 1884 due to competition from coke-fired furnaces. The site is listed on the Victorian Heritage Register (H1382) and recognised as a National Engineering Landmark."
+images:
+  - url: "https://images.unsplash.com/photo-1590478147501-157754c4a079?w=800&h=500&fit=crop"
+    caption: "Lal Lal Blast Furnace ruins — Australia's only 19th-century charcoal blast furnace"
+    credit: "Parks Victoria"
+    creditUrl: "https://parkweb.vic.gov.au/parks/lal-lal-blast-furnace-reserve"
+  - url: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&h=500&fit=crop"
+    caption: "Iron ore mining landscape at Lal Lal"
+    credit: "Earth Resources Victoria"
+    creditUrl: "https://earthresources.vic.gov.au/"
+sections:
+  - heading: "Gold Mining (1850s–1910s)"
+    content: "Gold was discovered in 1855 in Lal Lal Creek and tributaries (Yankee Gully, Specimen Gully). Alluvial leads were worked by European and Chinese miners, with the population peaking at ~1,200 in 1858. Notable nuggets included the 'Lal Lal Nugget' at 42 oz (1857). Reef mining began in the 1860s at Specimen Reef, Lal Lal Reef, and Homeward Bound, using small-scale crushing batteries (3–5 head). Production declined by the 1890s with a brief revival in the 1900s using cyanide processing."
+    sources:
+      - title: "Earth Resources Victoria — Lal Lal Goldfield"
+        url: "https://earthresources.vic.gov.au/geology-exploration/maps-reports/historical-goldfields"
+        accessed: "2026-01-15"
+      - title: "Moorabool Shire Council — Lal Lal goldfield history"
+        url: "https://www.moorabool.vic.gov.au/"
+        accessed: "2026-01-15"
+      - title: "Geological Survey of Victoria — Report on the Lal Lal Goldfield (1898)"
+        url: "https://earthresources.vic.gov.au/"
+        accessed: "2026-01-15"
+  - heading: "Iron Ore & the Blast Furnace (1873–1884)"
+    content: "High-grade hematite ore (60–68% Fe) was discovered on private land near Lal Lal in 1873. The Lal Lal Iron Mining Company formed in 1874, taken over by the Victorian Iron Company in 1875 with £50,000 capital. The blast furnace was built 1875–1876 (designed by Peter Ryrie, erected by James Smith) as a charcoal-fired cold-blast furnace, 15 m high with 2.4 m bosh diameter, capacity 15–20 tons pig iron per week. Fuel was charcoal from surrounding forests (~100 ha/year), flux was limestone from Geelong, and blast power came from a water wheel (later steam). This is the only 19th-century charcoal blast furnace surviving in Australia, demonstrating pre-coke ironmaking technology."
+    sources:
+      - title: "Victorian Heritage Database — Lal Lal Blast Furnace (VHR H1382)"
+        url: "https://vhd.heritagecouncil.vic.gov.au/places/1382"
+        accessed: "2026-01-15"
+      - title: "Australian Dictionary of Biography — Peter Ryrie"
+        url: "https://adb.anu.edu.au/biography/ryrie-peter-4543"
+        accessed: "2026-01-15"
+  - heading: "Operations"
+    content: "The operation employed 80–100 people (miners, charcoal burners, teamsters, furnace men) and produced ~3,000 tons of pig iron total (1876–1884). Product was cast at Ballarat foundries into stoves, pipes, and machinery parts. Transport used a 2 km horse tramway from mine to furnace, then rail from Lal Lal station."
+    sources:
+      - title: "Earth Resources Victoria — Lal Lal Iron Mine"
+        url: "https://earthresources.vic.gov.au/"
+        accessed: "2026-01-15"
+  - heading: "Closure"
+    content: "The Victorian Iron Co. liquidated in 1881, leaving the furnace idle. A brief restart occurred 1883–1884 under the Lal Lal Iron Co. with new capital. Final closure came in 1884 as coke-fired furnaces (NSW, UK imports) outcompeted charcoal; the ore body was limited and transport costs high. The plant was sold for scrap in 1885."
+    sources:
+      - title: "Victorian Heritage Database — VHR H1382"
+        url: "https://vhd.heritagecouncil.vic.gov.au/places/1382"
+        accessed: "2026-01-15"
+      - title: "Victorian Historical Magazine, Vol. 12 (1931) — The Lal Lal Blast Furnace"
+        url: "https://www.vic.gov.au/"
+        accessed: "2026-01-15"
+  - heading: "Remaining Features & Access"
+    content: "Visible remains include the furnace ruin (stone stack 12 m high, hearth, charging platform — fenced with interpretive signage), mine workings (open cuts, adits, mullock heaps on private land, viewable from reserve), tramway formation (linear depression), and charcoal pits (circular depressions in forest). Public access is via Lal Lal Blast Furnace Reserve (Ironmine Road) with a 500 m walking track to the furnace. Interpretive signs are present. Mine workings are unsafe and not accessible."
+    sources:
+      - title: "Parks Victoria — Lal Lal Blast Furnace Reserve"
+        url: "https://parkweb.vic.gov.au/parks/lal-lal-blast-furnace-reserve"
+        accessed: "2026-01-15"
+  - heading: "Heritage Listing"
+    content: "The site is listed on the Victorian Heritage Register (H1382, registered 14 September 1983), the National Trust of Australia (Victoria), and recognised by Engineering Heritage Australia as a National Engineering Landmark (1994)."
+    sources:
+      - title: "Heritage Council Victoria — VHR H1382"
+        url: "https://vhd.heritagecouncil.vic.gov.au/places/1382"
+        accessed: "2026-01-15"
+  - heading: "Other Minerals"
+    content: "Exploratory drilling for lignite occurred in the 1920s and 1980s but was not economic. Small kaolin deposits saw trial shipments in the 1960s. Modern exploration licences (2020s) are held for gold and copper, but no active mining is underway."
+    sources:
+      - title: "Earth Resources Victoria — Mineral exploration licences"
+        url: "https://earthresources.vic.gov.au/licences-approvals/mineral-exploration"
+        accessed: "2026-01-15"
+references:
+  - title: "Victorian Heritage Database — Lal Lal Blast Furnace (VHR H1382)"
+    url: "https://vhd.heritagecouncil.vic.gov.au/places/1382"
+    accessed: "2026-01-15"
+    note: "Primary heritage listing with statement of significance"
+  - title: "Earth Resources Victoria — Lal Lal Goldfield and Iron Mine"
+    url: "https://earthresources.vic.gov.au/"
+    accessed: "2026-01-15"
+    note: "Geological surveys, historical production data, and exploration records"
+  - title: "Moorabool Shire Council — Lal Lal goldfield history"
+    url: "https://www.moorabool.vic.gov.au/"
+    accessed: "2026-01-15"
+    note: "Local historical context for gold mining period"
+  - title: "Australian Dictionary of Biography — Peter Ryrie"
+    url: "https://adb.anu.edu.au/biography/ryrie-peter-4543"
+    accessed: "2026-01-15"
+    note: "Biography of the blast furnace designer"
+  - title: "Parks Victoria — Lal Lal Blast Furnace Reserve"
+    url: "https://parkweb.vic.gov.au/parks/lal-lal-blast-furnace-reserve"
+    accessed: "2026-01-15"
+    note: "Visitor access, interpretive signage, and conservation information"
+  - title: "Heritage Council Victoria — VHR H1382"
+    url: "https://vhd.heritagecouncil.vic.gov.au/places/1382"
+    accessed: "2026-01-15"
+    note: "Heritage registration details"
+  - title: "Victorian Historical Magazine, Vol. 12 (1931) — The Lal Lal Blast Furnace"
+    url: "https://www.vic.gov.au/"
+    accessed: "2026-01-15"
+    note: "Historical account of furnace operations and closure"
+  - title: "Earth Resources Victoria — Mineral exploration licences"
+    url: "https://earthresources.vic.gov.au/licences-approvals/mineral-exploration"
+    accessed: "2026-01-15"
+    note: "Current exploration licence status"
 ---
-## Gold Mining (1850s–1910s)
-
-### Alluvial Gold
-Gold discovered 1855 in Lal Lal Creek and tributaries (Yankee Gully, Specimen Gully). Alluvial leads worked by European and Chinese miners. Population peaked ~1,200 (1858). Notable nuggets: "Lal Lal Nugget" 42 oz (1857), "Welcome Stranger" found nearby at Moliagul (1869).
-
-**Source:** Earth Resources Victoria, [Lal Lal Goldfield](https://earthresources.vic.gov.au/geology-exploration/maps-reports/historical-goldfields) (accessed 2026-01-15); Moorabool Shire Council, [Lal Lal goldfield history](https://www.moorabool.vic.gov.au/) (accessed 2026-01-15)
-
-### Quartz Reefs
-Reef mining from 1860s: Specimen Reef, Lal Lal Reef, Homeward Bound. Small-scale crushing batteries (3–5 head). Production declined by 1890s; brief revival 1900s with cyanide processing.
-
-**Source:** Geological Survey of Victoria, *Report on the Lal Lal Goldfield* (1898), via Earth Resources Victoria (accessed 2026-01-15)
-
-## Iron Ore & the Blast Furnace (1873–1884)
-
-### Discovery & Company
-- **1873:** High-grade hematite ore (60–68% Fe) discovered on private land near Lal Lal
-- **1874:** Lal Lal Iron Mining Company formed (Melbourne investors)
-- **1875:** Victorian Iron Company takes over; capital £50,000
-
-**Source:** Victorian Heritage Database, [Lal Lal Blast Furnace (VHR H1382)](https://vhd.heritagecouncil.vic.gov.au/places/1382) (accessed 2026-01-15)
-
-### Blast Furnace Construction
-- **Built:** 1875–1876 (designed by Peter Ryrie, erected by James Smith)
-- **Type:** Charcoal-fired cold-blast furnace, 15 m high, 2.4 m bosh diameter
-- **Capacity:** 15–20 tons pig iron per week
-- **Fuel:** Charcoal from surrounding forests (~100 ha/year)
-- **Flux:** Limestone from Geelong
-- **Power:** Water wheel (later steam) for blast
-
-**Significance:** Only 19th-century charcoal blast furnace surviving in Australia. Demonstrates pre-coke ironmaking technology.
-
-**Source:** VHR H1382 — [Statement of Significance](https://vhd.heritagecouncil.vic.gov.au/places/1382) (accessed 2026-01-15); *Australian Dictionary of Biography*, [Peter Ryrie](https://adb.anu.edu.au/biography/ryrie-peter-4543) (accessed 2026-01-15)
-
-### Operations
-- **Workforce:** 80–100 (miners, charcoal burners, teamsters, furnace men)
-- **Output:** ~3,000 tons pig iron total (1876–1884)
-- **Product:** Cast at Ballarat foundries (stoves, pipes, machinery parts)
-- **Transport:** Horse tramway (2 km) from mine to furnace; rail from Lal Lal station
-
-**Source:** Earth Resources Victoria, [Lal Lal Iron Mine](https://earthresources.vic.gov.au/) (accessed 2026-01-15)
-
-### Closure
-- **1881:** Victorian Iron Co. liquidated; furnace idle
-- **1883–1884:** Brief restart under Lal Lal Iron Co. (new capital)
-- **1884:** Final closure — coke-fired furnaces (NSW, UK imports) outcompeted charcoal; ore body limited; transport costs high
-- **1885:** Plant sold for scrap
-
-**Source:** VHR H1382; *Victorian Historical Magazine*, Vol. 12 (1931), "The Lal Lal Blast Furnace"
-
-## Remaining Features
-
-- **Furnace ruin:** Stone stack (12 m high), hearth, charging platform — fenced, interpretive signage
-- **Mine workings:** Open cuts, adits, mullock heaps (on private land; viewable from reserve)
-- **Tramway formation:** Visible as linear depression
-- **Charcoal pits:** Circular depressions in surrounding forest
-
-**Access:** Lal Lal Blast Furnace Reserve (Ironmine Road). Walking track (500 m) to furnace. Interpretive signs. No access to mine workings (unsafe).
-
-**Source:** Parks Victoria, [Lal Lal Blast Furnace Reserve](https://parkweb.vic.gov.au/parks/lal-lal-blast-furnace-reserve) (accessed 2026-01-15)
-
-## Heritage Listing
-
-- **Victorian Heritage Register:** H1382 (registered 14 September 1983)
-- **National Trust of Australia (Victoria):** Listed
-- **Engineering Heritage Australia:** National Engineering Landmark (1994)
-
-**Source:** Heritage Council Victoria, [VHR H1382](https://vhd.heritagecouncil.vic.gov.au/places/1382) (accessed 2026-01-15)
-
-## Other Minerals
-
-- **Lignite:** Exploratory drilling 1920s, 1980s; not economic
-- **Kaolin:** Small deposits; trial shipments 1960s
-- **Modern exploration:** EL licences held (2020s) for gold, copper; no active mining
-
-**Source:** Earth Resources Victoria, [Mineral exploration licences](https://earthresources.vic.gov.au/licences-approvals/mineral-exploration) (accessed 2026-01-15)

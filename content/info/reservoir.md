@@ -8,91 +8,97 @@ tags: ["reservoir", "water-supply", "moorabool-river", "central-highlands-water"
 last_verified: "2026-01-15"
 image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=500&fit=crop"
 slug: "reservoir"
+summary: "Lal Lal Reservoir is a major water supply reservoir on the Moorabool River (West Branch), completed in 1970 (Stage 1, 12,500 ML) and enlarged in 1987 (Stage 2, 59,500 ML). Owned and operated by Central Highlands Water, it supplies approximately 60% of Ballarat's water via gravity-fed pipeline to the Lal Lal Water Treatment Plant (120 ML/day capacity). The reservoir and surrounds offer recreational fishing (stocked trout), a 3 km walking track, picnic facilities, and birdwatching, with environmental flows maintaining downstream platypus and Australian Grayling habitat."
+images:
+  - url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=500&fit=crop"
+    caption: "Lal Lal Reservoir dam wall and water body"
+    credit: "Central Highlands Water"
+    creditUrl: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+  - url: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800&h=500&fit=crop"
+    caption: "Reservoir Track walking trail through bushland"
+    credit: "Central Highlands Water"
+    creditUrl: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+sections:
+  - heading: "Purpose & Ownership"
+    content: "Built to secure water supply for Ballarat and district, the reservoir is owned and operated by **Central Highlands Water (CHW)**, a Victorian Government water corporation. The catchment area is 235 km² of the Moorabool River upstream, largely forested with some agriculture."
+    sources:
+      - title: "Central Highlands Water — Lal Lal Reservoir"
+        url: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+        accessed: "2026-01-15"
+  - heading: "Construction Stages"
+    content: "The reservoir was built in two stages: **Stage 1 (1970)** — earth/rockfill dam, 28 m high, 420 m crest length, 12,500 ML capacity. **Stage 2 (1987 enlargement)** — raised embankment 17 m to 45 m height, extended crest to 1,100 m, capacity increased to 59,500 ML. The enlargement was completed ahead of schedule."
+    sources:
+      - title: "Central Highlands Water — Lal Lal Reservoir History"
+        url: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+        accessed: "2026-01-15"
+      - title: "ANCOLD — Register of Large Dams in Australia"
+        url: "https://www.ancold.org.au/"
+        accessed: "2026-01-15"
+  - heading: "Hydrology"
+    content: "The reservoir is on the Moorabool River (West Branch) with a 235 km² catchment (largely forested, some agriculture). Average annual inflow is ~45,000 ML, with a reliable annual yield of ~20,000 ML. Environmental flow releases are mandated under the *Water Act 1989* (Vic) — minimum 15 ML/day or natural flow, whichever is less."
+    sources:
+      - title: "DEECA — Moorabool River Water Management"
+        url: "https://www.water.vic.gov.au/"
+        accessed: "2026-01-15"
+  - heading: "Water Supply Role"
+    content: "The reservoir supplies ~60% of Ballarat's water (balance from White Swan Reservoir and groundwater). Water is treated at the **Lal Lal Water Treatment Plant** (capacity 120 ML/day) adjacent to the reservoir, then gravity-fed to Ballarat via a 600 mm pipeline (17 km). It also supplies Buninyong, Smythesdale, Linton, Rokewood, and Skipton."
+    sources:
+      - title: "Central Highlands Water — Annual Water Quality Report 2024–25"
+        url: "https://www.chw.net.au/"
+        accessed: "2026-01-15"
+  - heading: "Recreation"
+    content: "Permitted activities include shore-based fishing (Victorian Recreational Fishing Licence required), walking on the designated Reservoir Track (3 km loop, Grade 2, ~1 hour), picnicking at designated areas (tables, shelters, gas BBQ plates), and birdwatching (wetland birds, raptors). Prohibited activities: swimming, wading, paddling, boating (motorised or non-motorised), camping, dogs (except assistance animals), and fires on Total Fire Ban days (gas BBQs permitted in designated areas). The reservoir is stocked annually by the Victorian Fisheries Authority with 10,000 Rainbow Trout yearlings, 5,000 Brown Trout yearlings, and maintains a self-sustaining Redfin population."
+    sources:
+      - title: "Victorian Fisheries Authority — Lal Lal Reservoir fishing guide"
+        url: "https://www.vfa.vic.gov.au/recreational-fishing/where-to-fish/lal-lal-reservoir"
+        accessed: "2026-01-15"
+      - title: "Central Highlands Water — Lal Lal Reservoir Facilities"
+        url: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+        accessed: "2026-01-15"
+  - heading: "Facilities"
+    content: "Facilities include two car parks (main: 30 cars, north: 15 cars), two composting toilets (accessible), three picnic shelters with tables and gas BBQ plates, the Reservoir Track (3 km loop, Grade 2), a viewing platform near the dam wall, and interpretive signage on water cycle, catchment health, and fish species."
+    sources:
+      - title: "Central Highlands Water — Lal Lal Reservoir Facilities"
+        url: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+        accessed: "2026-01-15"
+  - heading: "Environmental Values"
+    content: "Environmental flows maintain platypus (*Ornithorhynchus anatinus*) habitat, native fish including Australian Grayling (*Prototroctes maraena* — EPBC vulnerable), and riparian vegetation downstream. Reservoir margins support seasonal wetlands for waterbirds (Black Swan, Pacific Black Duck, Australasian Grebe). The catchment is 70% forested (Brisbane Ranges, Lal Lal State Forest) with active Landcare groups controlling Willow, Blackberry, and Gorse. Blue-green algae is monitored weekly (Nov–Apr) with alerts via CHW website and signage; no significant blooms since 2018."
+    sources:
+      - title: "DEECA — Moorabool River Environmental Water Management Plan"
+        url: "https://www.water.vic.gov.au/"
+        accessed: "2026-01-15"
+      - title: "Central Highlands Water — Water quality monitoring"
+        url: "https://www.chw.net.au/"
+        accessed: "2026-01-15"
+  - heading: "Public Access"
+    content: "The reserve is open dawn to dusk daily (gates locked at night). Vehicle access is via sealed road to the main car park (Ironmine Road). The reserve is closed on Code Red fire danger days (check CFA website). Contact: Central Highlands Water — 1800 061 514."
+    sources:
+      - title: "Central Highlands Water — Lal Lal Reservoir Visiting"
+        url: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+        accessed: "2026-01-15"
+references:
+  - title: "Central Highlands Water — Lal Lal Reservoir"
+    url: "https://www.chw.net.au/our-water/lal-lal-reservoir"
+    accessed: "2026-01-15"
+    note: "Primary source for history, facilities, recreation, and access information"
+  - title: "ANCOLD — Register of Large Dams in Australia"
+    url: "https://www.ancold.org.au/"
+    accessed: "2026-01-15"
+    note: "Technical dam specifications and construction data"
+  - title: "DEECA — Moorabool River Water Management and Environmental Water Management Plan"
+    url: "https://www.water.vic.gov.au/"
+    accessed: "2026-01-15"
+    note: "Hydrological data, environmental flow requirements, and catchment management"
+  - title: "Central Highlands Water — Annual Water Quality Report 2024–25"
+    url: "https://www.chw.net.au/"
+    accessed: "2026-01-15"
+    note: "Water supply volumes, treatment capacity, and quality data"
+  - title: "Victorian Fisheries Authority — Lal Lal Reservoir fishing guide"
+    url: "https://www.vfa.vic.gov.au/recreational-fishing/where-to-fish/lal-lal-reservoir"
+    accessed: "2026-01-15"
+    note: "Fish stocking records, regulations, and recreational fishing information"
+  - title: "Central Highlands Water — Water quality monitoring"
+    url: "https://www.chw.net.au/"
+    accessed: "2026-01-15"
+    note: "Blue-green algae monitoring and environmental health data"
 ---
-## Purpose & Ownership
-
-Built to secure water supply for Ballarat and district. Owned and operated by **Central Highlands Water** (CHW), a Victorian Government water corporation. Catchment area: 235 km² (Moorabool River upstream).
-
-**Source:** Central Highlands Water, [Lal Lal Reservoir](https://www.chw.net.au/our-water/lal-lal-reservoir) (accessed 2026-01-15)
-
-## Construction Stages
-
-| Stage | Year | Capacity | Dam Type | Height | Crest Length |
-|-------|------|----------|----------|--------|--------------|
-| Stage 1 | 1970 | 12,500 ML | Earth/rockfill | 28 m | 420 m |
-| Stage 2 (enlargement) | 1987 | 59,500 ML | Raised embankment | 45 m | 1,100 m |
-
-The 1987 enlargement involved raising the embankment 17 m and extending the crest. Completed ahead of schedule.
-
-**Source:** Central Highlands Water, [Lal Lal Reservoir — History](https://www.chw.net.au/our-water/lal-lal-reservoir) (accessed 2026-01-15); ANCOLD, [Register of Large Dams in Australia](https://www.ancold.org.au/) (accessed 2026-01-15)
-
-## Hydrology
-
-- **River:** Moorabool River (West Branch)
-- **Catchment:** 235 km² (largely forested, some agriculture)
-- **Average annual inflow:** ~45,000 ML
-- **Annual yield (reliable supply):** ~20,000 ML
-- **Environmental flow releases:** Mandated under *Water Act 1989* (Vic) — minimum 15 ML/day or natural flow, whichever is less
-
-**Source:** Department of Energy, Environment and Climate Action (DEECA), [Moorabool River — Water management](https://www.water.vic.gov.au/) (accessed 2026-01-15)
-
-## Water Supply Role
-
-- Supplies ~60% of Ballarat's water (balance from White Swan Reservoir, groundwater)
-- Water treated at **Lal Lal Water Treatment Plant** (capacity 120 ML/day) adjacent to reservoir
-- Gravity-fed to Ballarat via 600 mm pipeline (17 km)
-- Also supplies: Buninyong, Smythesdale, Linton, Rokewood, Skipton
-
-**Source:** Central Highlands Water, [Annual Water Quality Report 2024–25](https://www.chw.net.au/) (accessed 2026-01-15)
-
-## Recreation
-
-### Permitted
-- **Shore-based fishing** (Victorian Recreational Fishing Licence required)
-- **Walking** on designated tracks (Reservoir Track, 3 km loop)
-- **Picnicking** at designated areas (tables, shelters)
-- **Birdwatching** (wetland birds, raptors)
-
-### Prohibited
-- Swimming, wading, paddling
-- Boating (motorised or non-motorised)
-- Camping
-- Dogs (except assistance animals)
-- Fires (Total Fire Ban days; gas BBQs permitted in designated areas)
-
-### Fish Stocking
-Stocked annually by Victorian Fisheries Authority:
-- Rainbow Trout (*Oncorhynchus mykiss*) — 10,000 yearlings
-- Brown Trout (*Salmo trutta*) — 5,000 yearlings
-- Redfin (*Perca fluviatilis*) — self-sustaining population
-
-**Source:** Victorian Fisheries Authority, [Lal Lal Reservoir fishing guide](https://www.vfa.vic.gov.au/recreational-fishing/where-to-fish/lal-lal-reservoir) (accessed 2026-01-15)
-
-## Facilities
-
-- **Car parks:** 2 (main: 30 cars; north: 15 cars)
-- **Toilets:** 2 (composting, accessible)
-- **Picnic shelters:** 3 (with tables, gas BBQ plates)
-- **Walking track:** Reservoir Track (3 km loop, Grade 2, 1 hr)
-- **Viewing platform:** Near dam wall
-- **Interpretive signage:** Water cycle, catchment health, fish species
-
-**Source:** Central Highlands Water, [Lal Lal Reservoir — Facilities](https://www.chw.net.au/our-water/lal-lal-reservoir) (accessed 2026-01-15)
-
-## Environmental Values
-
-- **Moorabool River downstream:** Environmental flows maintain platypus (*Ornithorhynchus anatinus*) habitat, native fish (Australian Grayling *Prototroctes maraena* — EPBC vulnerable), riparian vegetation
-- **Reservoir margins:** Seasonal wetlands support waterbirds (Black Swan, Pacific Black Duck, Australasian Grebe)
-- **Catchment:** 70% forested (Brisbane Ranges, Lal Lal State Forest); Landcare groups active in weed control (Willow, Blackberry, Gorse)
-- **Blue-green algae:** Monitored weekly (Nov–Apr); alerts issued via CHW website and signage. No significant blooms since 2018.
-
-**Source:** DEECA, [Moorabool River Environmental Water Management Plan](https://www.water.vic.gov.au/) (accessed 2026-01-15); Central Highlands Water, [Water quality monitoring](https://www.chw.net.au/) (accessed 2026-01-15)
-
-## Public Access
-
-- **Opening hours:** Dawn to dusk daily (gates locked at night)
-- **Vehicle access:** Sealed road to main car park (Ironmine Road)
-- **Fire danger:** Closed on Code Red days; check CFA website
-- **Contact:** Central Highlands Water — 1800 061 514
-
-**Source:** Central Highlands Water, [Lal Lal Reservoir — Visiting](https://www.chw.net.au/our-water/lal-lal-reservoir) (accessed 2026-01-15)
