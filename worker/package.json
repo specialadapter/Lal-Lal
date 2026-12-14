@@ -1,0 +1,17 @@
+{
+  "name": "lallal-analytics",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "First-party, cookie-free pageview counter for lallal.com (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute lallal-analytics --remote --file=./schema.sql",
+    "db:init:local": "wrangler d1 execute lallal-analytics --local --file=./schema.sql",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

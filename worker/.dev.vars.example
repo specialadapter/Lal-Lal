@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+#
+# ADMIN_TOKEN  — password for /stats. Use a long random string:
+#                openssl rand -base64 32
+# VISITOR_SALT — secret mixed into the daily visitor hash. Set it once and
+#                never change it if you want visitor counts to stay comparable;
+#                changing it just makes tomorrow look like a fresh cohort.
+ADMIN_TOKEN="dev-only-token-change-me"
+VISITOR_SALT="dev-only-salt-change-me"

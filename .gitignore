@@ -25,3 +25,8 @@ coverage/
 *.local
 .env
 .env.local
+
+# Worker (Cloudflare analytics) — see worker/
+worker/.dev.vars
+worker/.wrangler/
+.dev.vars
