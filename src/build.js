@@ -21,6 +21,11 @@ const VALIDATE_ONLY = process.argv.includes('--validate-only');
 // Base path for GitHub Pages project site (empty for custom domain)
 const BASE_PATH = process.env.BASE_PATH || '/Lal-Lal';
 
+// First-party analytics endpoint (Cloudflare Worker — see worker/README.md).
+// Empty = no script tag emitted at all, which is the default for previews.
+const ANALYTICS_HOST = (process.env.ANALYTICS_HOST || '').trim().replace(/\/+$/, '');
+const ANALYTICS_SITE = (process.env.ANALYTICS_SITE || 'lallal').trim();
+
 // ─── Reserved Slugs (vanity URL collisions) ────────────────────────────────
 
 const RESERVED_SLUGS = new Set([
@@ -227,7 +232,16 @@ function ensureDir(dir) {
 
 function writeFile(filePath, content) {
   ensureDir(path.dirname(filePath));
+  if (filePath.endsWith('.html')) content = injectAnalytics(content);
   fs.writeFileSync(filePath, content);
+}
+
+// Adds the first-party tracking beacon to every rendered page, just before
+// </head>. Doing it here means a new template can never forget the tag.
+function injectAnalytics(html) {
+  if (!ANALYTICS_HOST || html.includes('data-analytics')) return html;
+  const tag = `  <script defer data-analytics src="${ANALYTICS_HOST}/s.js" data-site="${ANALYTICS_SITE}"></script>\n`;
+  return html.replace('</head>', `${tag}</head>`);
 }
 
 function getBusinessOutputPath(slug) {
@@ -770,6 +784,7 @@ Sitemap: https://lallal.com${BASE_PATH}/sitemap.xml
   // ─── Copy CSS to public ────────────────────────────────────────────────
   fs.copyFileSync(path.join(SRC_DIR, 'styles.css'), path.join(PUBLIC_DIR, 'styles.css'));
 
+  console.log(`📊 Analytics: ${ANALYTICS_HOST ? ANALYTICS_HOST : 'disabled (ANALYTICS_HOST not set)'}`);
   console.log('✅ Build complete → public/');
 }
 

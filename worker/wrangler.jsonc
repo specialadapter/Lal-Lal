@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lallal-analytics",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SITE_NAME": "lallal",
+    "TIMEZONE": "Australia/Melbourne",
+    "RETENTION_DAYS": "1095",
+    "STRIP_PREFIX": "",
+    "SELF_HOSTS": "lallal.com,www.lallal.com,specialadapter.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lallal-analytics",
+      "database_id": "PASTE_YOUR_DATABASE_ID_HERE"
+    }
+  ],
+  "routes": [],
+  "triggers": {
+    "crons": ["17 3 * * *"]
+  }
+}

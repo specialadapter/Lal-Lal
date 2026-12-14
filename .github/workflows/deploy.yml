@@ -32,6 +32,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Set under Settings → Secrets and variables → Actions → Variables.
+          # Leave unset to build without the analytics beacon.
+          ANALYTICS_HOST: ${{ vars.ANALYTICS_HOST }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
